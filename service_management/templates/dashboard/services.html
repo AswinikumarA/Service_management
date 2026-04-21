@@ -4,7 +4,11 @@
 {% include 'layout/topbar.html' %}
 
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
     :root {
         --bg: #f4f6f8;
@@ -22,7 +26,11 @@
         --font-body: 'DM Sans', sans-serif;
     }
 
-    body { background: var(--bg); font-family: var(--font-body); color: var(--text); }
+    body {
+        background: var(--bg);
+        font-family: var(--font-body);
+        color: var(--text);
+    }
 
     .page-header {
         display: flex;
@@ -31,23 +39,37 @@
         margin-bottom: 24px;
     }
 
-    .page-header h1 { font-family: var(--font-head); color: var(--accent); font-size: 2rem; }
-    .page-header p  { color: var(--muted); margin-top: 6px; font-size: 14px; }
+    .page-header h1 {
+        font-family: var(--font-head);
+        color: var(--accent);
+        font-size: 2rem;
+    }
+
+    .page-header p {
+        color: var(--muted);
+        margin-top: 6px;
+        font-size: 14px;
+    }
 
     .btn-add {
         padding: 11px 22px;
         background: linear-gradient(135deg, var(--accent), var(--accent2));
-        color: white; border: none; border-radius: 10px;
-        font-size: 14px; font-weight: 600;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
         transition: 0.2s;
     }
 
-    .btn-add:hover { transform: translateY(-1px); }
+    .btn-add:hover {
+        transform: translateY(-1px);
+    }
 
     .stats-row {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 16px;
         margin-bottom: 24px;
     }
@@ -72,47 +94,34 @@
         font-size: 22px;
     }
 
-    .stat-icon.blue   { background: rgba(30,136,229,0.12); }
-    .stat-icon.green  { background: rgba(34,197,94,0.12); }
-    .stat-icon.yellow { background: rgba(245,158,11,0.12); }
-
-    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
-    .stat-value { font-family: var(--font-head); font-size: 28px; font-weight: 700; }
-    .stat-value.blue   { color: var(--accent); }
-    .stat-value.green  { color: var(--success); }
-    .stat-value.yellow { color: var(--warning); }
-
-    .tab-wrapper {
-        display: flex;
-        gap: 0;
-        margin-bottom: 24px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 6px;
-        width: fit-content;
+    .stat-icon.blue {
+        background: rgba(30, 136, 229, 0.12);
     }
 
-    .tab-btn {
-        padding: 10px 24px;
-        border: none;
-        background: transparent;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.2s;
+    .stat-icon.green {
+        background: rgba(34, 197, 94, 0.12);
     }
 
-    .tab-btn:hover { background: var(--surface2); color: var(--accent); }
-
-    .tab-btn.active {
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        color: white;
+    .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 4px;
     }
 
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+    .stat-value {
+        font-family: var(--font-head);
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .stat-value.blue {
+        color: var(--accent);
+    }
+
+    .stat-value.green {
+        color: var(--success);
+    }
 
     .card {
         background: var(--surface);
@@ -125,10 +134,20 @@
         border-bottom: 1px solid var(--border);
         background: var(--surface2);
         border-radius: 14px 14px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 
-    .card-header h3 { font-family: var(--font-head); color: var(--accent); font-size: 16px; }
-    .card-body { padding: 20px 24px; }
+    .card-header h3 {
+        font-family: var(--font-head);
+        color: var(--accent);
+        font-size: 16px;
+    }
+
+    .card-body {
+        padding: 20px 24px;
+    }
 
     .filter-bar {
         display: flex;
@@ -180,25 +199,60 @@
     .service-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 16px;
+        gap: 20px;
     }
 
     .service-card {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 14px;
-        padding: 20px;
-        transition: all 0.2s;
+        padding: 25px 20px;
+        transition: all 0.3s;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
     }
 
     .service-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(30,136,229,0.15);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(30, 136, 229, 0.15);
         border-color: var(--accent);
     }
 
-    .service-emoji { font-size: 48px; margin-bottom: 12px; display: block; text-align: center; }
-    .service-name { font-family: var(--font-head); font-size: 18px; font-weight: 600; text-align: center; margin-bottom: 12px; }
+    /* Square Image Styles */
+    .category-image {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto 15px auto;
+        border: 3px solid var(--border);
+        transition: all 0.3s;
+        background: var(--surface2);
+        border-radius: 12px;
+    }
+
+    .service-card:hover .category-image {
+        border-color: var(--accent);
+        transform: scale(1.05);
+    }
+
+    /* Fallback emoji style */
+    .fallback-emoji {
+        font-size: 64px;
+        margin-bottom: 15px;
+        display: block;
+        text-align: center;
+    }
+
+    .service-name {
+        font-family: var(--font-head);
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 10px;
+        color: var(--text);
+    }
 
     .badge {
         padding: 4px 12px;
@@ -211,8 +265,15 @@
         width: 100%;
     }
 
-    .badge-active   { background: rgba(34,197,94,0.12); color: #16a34a; }
-    .badge-inactive { background: rgba(239,68,68,0.12); color: #dc2626; }
+    .badge-active {
+        background: rgba(34, 197, 94, 0.12);
+        color: #16a34a;
+    }
+
+    .badge-inactive {
+        background: rgba(239, 68, 68, 0.12);
+        color: #dc2626;
+    }
 
     .service-meta {
         text-align: center;
@@ -225,7 +286,7 @@
         display: flex;
         gap: 8px;
         justify-content: center;
-        margin-top: 12px;
+        margin-top: 15px;
         flex-wrap: wrap;
     }
 
@@ -240,16 +301,51 @@
         transition: 0.2s;
     }
 
-    .btn-view   { background: var(--surface2); color: var(--accent); border-color: var(--border); }
-    .btn-edit   { background: rgba(245,158,11,0.1); color: #d97706; border-color: rgba(245,158,11,0.3); }
-    .btn-delete { background: rgba(239,68,68,0.1); color: #dc2626; border-color: rgba(239,68,68,0.3); }
-    .btn-toggle { background: rgba(34,197,94,0.1); color: #16a34a; border-color: rgba(34,197,94,0.3); }
+    .btn-view {
+        background: var(--surface2);
+        color: var(--accent);
+        border-color: var(--border);
+    }
 
-    .btn-view:hover   { background: var(--accent); color: white; }
-    .btn-edit:hover   { background: #f59e0b; color: white; }
-    .btn-delete:hover { background: #ef4444; color: white; }
-    .btn-toggle:hover { background: #22c55e; color: white; }
+    .btn-edit {
+        background: rgba(245, 158, 11, 0.1);
+        color: #d97706;
+        border-color: rgba(245, 158, 11, 0.3);
+    }
 
+    .btn-delete {
+        background: rgba(239, 68, 68, 0.1);
+        color: #dc2626;
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-toggle {
+        background: rgba(34, 197, 94, 0.1);
+        color: #16a34a;
+        border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-view:hover {
+        background: var(--accent);
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #f59e0b;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #ef4444;
+        color: white;
+    }
+
+    .btn-toggle:hover {
+        background: #22c55e;
+        color: white;
+    }
+
+    /* Modal Styles */
     .modal {
         display: none;
         position: fixed;
@@ -258,16 +354,20 @@
         top: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0,0,0,0.45);
+        background: rgba(0, 0, 0, 0.45);
     }
 
-    .modal.open { display: flex; align-items: center; justify-content: center; }
+    .modal.open {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
     .modal-content {
         background: white;
         border-radius: 16px;
         padding: 32px;
-        width: 500px;
+        width: 550px;
         max-width: 95vw;
         max-height: 90vh;
         overflow-y: auto;
@@ -280,11 +380,27 @@
         margin-bottom: 24px;
     }
 
-    .modal-header h2 { font-family: var(--font-head); color: var(--accent); font-size: 20px; }
+    .modal-header h2 {
+        font-family: var(--font-head);
+        color: var(--accent);
+        font-size: 20px;
+    }
 
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
         width: 100%;
         padding: 10px 14px;
         border: 1.5px solid var(--border);
@@ -292,7 +408,71 @@
         font-size: 14px;
         outline: none;
     }
-    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--accent);
+    }
+
+    /* Drag & Drop Area */
+    .drop-area {
+        border: 2px dashed var(--border);
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: var(--bg);
+    }
+
+    .drop-area:hover,
+    .drop-area.drag-over {
+        border-color: var(--accent);
+        background: var(--surface2);
+    }
+
+    .drop-area .upload-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .drop-area p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+    .image-preview {
+        margin-top: 15px;
+        text-align: center;
+        position: relative;
+        display: inline-block;
+    }
+
+    .image-preview img {
+        max-width: 150px;
+        max-height: 150px;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+    }
+
+    .remove-image {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: var(--danger);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
     .btn-submit {
         width: 100%;
@@ -331,23 +511,11 @@
 <div class="page-header">
     <div>
         <h1>🛠️ Services</h1>
-        <p>Manage all services offered by Sahayak</p>
+        <p>Manage all service categories offered by Sahayak</p>
     </div>
 
-    <!-- ✅ Category button — visible by default -->
-    <button class="btn-add"
-            id="btn-add-category"
-            onclick="openModal()"
-            style="display:block;">
+    <button class="btn-add" onclick="openCategoryModal()">
         + Add New Category
-    </button>
-
-    <!-- ✅ Sub Category button — hidden by default -->
-    <button class="btn-add"
-            id="btn-add-subcategory"
-            onclick="openSubCategoryModal()"
-            style="display:none;">
-        + Add Sub Category
     </button>
 </div>
 
@@ -361,166 +529,121 @@
         </div>
     </div>
     <div class="stat-card">
-        <div class="stat-icon green">📋</div>
+        <div class="stat-icon green">✅</div>
         <div>
             <div class="stat-label">Active Categories</div>
             <div class="stat-value green">{{ active_categories }}</div>
         </div>
     </div>
     <div class="stat-card">
-        <div class="stat-icon yellow">📌</div>
+        <div class="stat-icon green">📋</div>
         <div>
             <div class="stat-label">Total Sub-Categories</div>
-            <div class="stat-value yellow">{{ total_subcategories }}</div>
-        </div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-icon green">✅</div>
-        <div>
-            <div class="stat-label">Active Sub-Categories</div>
-            <div class="stat-value green">{{ active_subcategories }}</div>
+            <div class="stat-value green">{{ total_subcategories }}</div>
         </div>
     </div>
 </div>
 
-<!-- Tabs -->
-<div class="tab-wrapper">
-    <button class="tab-btn active" onclick="switchTab('categories', event)">📂 Categories</button>
-    <button class="tab-btn" onclick="switchTab('subcategories', event)">📋 Sub-Categories</button>
-</div>
-
-<!-- Categories Tab -->
-<div class="tab-content active" id="tab-categories">
-    <div class="card">
-        <div class="card-header">
-            <h3>All Service Categories</h3>
+<!-- Categories Grid -->
+<div class="card">
+    <div class="card-header">
+        <h3>All Service Categories</h3>
+    </div>
+    <div class="card-body">
+        <div class="filter-bar">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="categorySearch" placeholder="Search categories..."
+                    onkeyup="filterCategories(this.value)">
+            </div>
+            <select class="filter-select" id="categoryStatusFilter" onchange="filterCategoriesByStatus(this.value)">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
         </div>
-        <div class="card-body">
-            <div class="filter-bar">
-                <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" class="search-input" id="categorySearch" placeholder="Search categories..." onkeyup="filterCategories(this.value)">
-                </div>
-                <select class="filter-select" id="categoryStatusFilter" onchange="filterCategoriesByStatus(this.value)">
-                    <option value="">All Status</option>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                </select>
-            </div>
 
-            <div class="service-grid" id="categoriesGrid">
-                {% for category in categories %}
-                <div class="service-card" data-status="{% if category.is_active %}active{% else %}inactive{% endif %}" data-name="{{ category.name|lower }}">
-                    <div class="service-emoji">{{ category.icon|default:"📂" }}</div>
-                    <div class="service-name">{{ category.name }}</div>
-                    {% if category.is_active %}
-                        <span class="badge badge-active">✅ Active</span>
-                    {% else %}
-                        <span class="badge badge-inactive">❌ Inactive</span>
-                    {% endif %}
-                    <div class="service-meta">
-                        📋 {{ category.sub_categories.count }} sub-categories
-                    </div>
-                    <div class="service-actions">
-                        <a href="{% url 'subcategories' category.id %}" class="btn btn-view">View Details</a>
-                        <a href="{% url 'toggle_category' category.id %}" class="btn btn-toggle">
-                            {% if category.is_active %}Disable{% else %}Enable{% endif %}
-                        </a>
-                        <a href="{% url 'delete_category' category.id %}" class="btn btn-delete" onclick="return confirm('Delete {{ category.name }}? This will also delete all its sub-categories.')">Delete</a>
-                    </div>
+        <div class="service-grid" id="categoriesGrid">
+            {% for category in categories %}
+            <div class="service-card" data-status="{% if category.is_active %}active{% else %}inactive{% endif %}"
+                data-name="{{ category.name|lower }}"
+                onclick="window.location.href='{% url 'subcategories' category.id %}'">
+
+                <!-- Image Display -->
+                {% if category.image_base64 %}
+                <img src="{{ category.image_base64 }}" alt="{{ category.name }}" class="category-image">
+                {% else %}
+                <div class="fallback-emoji">📂</div>
+                {% endif %}
+
+                <div class="service-name">{{ category.name }}</div>
+
+                {% if category.is_active %}
+                <span class="badge badge-active">✅ Active</span>
+                {% else %}
+                <span class="badge badge-inactive">❌ Inactive</span>
+                {% endif %}
+
+                <div class="service-meta">
+                    📋 {{ category.sub_categories.count }} sub-categories
                 </div>
-                {% empty %}
-                <div class="empty-state">
-                    <div style="font-size: 48px; margin-bottom: 12px;">📂</div>
-                    <h3>No categories yet</h3>
-                    <p>Click "Add Category" to create your first service category</p>
+
+                <div class="service-actions">
+                    <a href="{% url 'subcategories' category.id %}" class="btn btn-view"
+                        onclick="event.stopPropagation();">View Sub-Categories</a>
+                    <a href="{% url 'toggle_category' category.id %}" class="btn btn-toggle"
+                        onclick="event.stopPropagation();">
+                        {% if category.is_active %}Disable{% else %}Enable{% endif %}
+                    </a>
+                    <a href="{% url 'delete_category' category.id %}" class="btn btn-delete"
+                        onclick="event.stopPropagation(); return confirm('Delete {{ category.name }}? This will also delete all its sub-categories.')">Delete</a>
                 </div>
-                {% endfor %}
             </div>
+            {% empty %}
+            <div class="empty-state">
+                <div style="font-size: 48px; margin-bottom: 12px;">📂</div>
+                <h3>No categories yet</h3>
+                <p>Click "Add New Category" to create your first service category</p>
+            </div>
+            {% endfor %}
         </div>
     </div>
 </div>
 
-<!-- Sub-Categories Tab -->
-<div class="tab-content" id="tab-subcategories">
-    <div class="card">
-        <div class="card-header">
-            <h3>All Sub-Categories</h3>
-        </div>
-        <div class="card-body">
-            <div class="filter-bar">
-                <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" class="search-input" id="subSearch" placeholder="Search sub-categories..." onkeyup="filterSubcategories(this.value)">
-                </div>
-                <select class="filter-select" id="subStatusFilter" onchange="filterSubcategoriesByStatus(this.value)">
-                    <option value="">All Status</option>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                </select>
-            </div>
-
-            <div class="service-grid" id="subcategoriesGrid">
-                {% for sub in subcategories %}
-                <div class="service-card" data-status="{% if sub.is_active %}active{% else %}inactive{% endif %}" data-name="{{ sub.name|lower }}" data-category="{{ sub.category.name|lower }}">
-                    <div class="service-emoji">{{ sub.category.icon|default:"📋" }}</div>
-                    <div class="service-name">{{ sub.name }}</div>
-                    <div class="service-meta" style="font-size: 12px;">
-                        {{ sub.category.icon }} {{ sub.category.name }}
-                    </div>
-                    {% if sub.is_active %}
-                        <span class="badge badge-active">✅ Active</span>
-                    {% else %}
-                        <span class="badge badge-inactive">❌ Inactive</span>
-                    {% endif %}
-                    <div class="service-actions">
-                        <a href="{% url 'toggle_subcategory' sub.id %}" class="btn btn-toggle">
-                            {% if sub.is_active %}Disable{% else %}Enable{% endif %}
-                        </a>
-                        <a href="{% url 'delete_subcategory' sub.id %}" class="btn btn-delete" onclick="return confirm('Delete {{ sub.name }}?')">Delete</a>
-                    </div>
-                </div>
-                {% empty %}
-                <div class="empty-state">
-                    <div style="font-size: 48px; margin-bottom: 12px;">📋</div>
-                    <h3>No sub-categories yet</h3>
-                    <p>Click "Add Sub-Category" to create specific services under categories</p>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Add Category Modal -->
+<!-- Add Category Modal with Drag & Drop -->
 <div class="modal" id="categoryModal">
     <div class="modal-content">
         <div class="modal-header">
             <h2>➕ Add New Category</h2>
-            <button onclick="closeCategoryModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            <button onclick="closeCategoryModal()"
+                style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
         </div>
-        <form method="POST" action="{% url 'services' %}">
+        <form method="POST" action="{% url 'services' %}" enctype="multipart/form-data" id="categoryForm">
             {% csrf_token %}
             <input type="hidden" name="action" value="add_category">
             <div class="form-group">
                 <label>Category Name *</label>
                 <input type="text" name="category_name" required placeholder="e.g., Electrician, Plumber, Carpenter">
             </div>
+
+            <!-- Drag & Drop Image Upload -->
             <div class="form-group">
-                <label>Icon (Emoji)</label>
-                <select name="category_icon">
-                    <option value="⚡">⚡ Electrician</option>
-                    <option value="🔧">🔧 Plumber</option>
-                    <option value="🪚">🪚 Carpenter</option>
-                    <option value="🎨">🎨 Painter</option>
-                    <option value="🧹">🧹 Cleaning</option>
-                    <option value="❄️">❄️ AC Repair</option>
-                    <option value="💂">💂 Security</option>
-                    <option value="🚗">🚗 Driver</option>
-                    <option value="👨‍🍳">👨‍🍳 Cook</option>
-                    <option value="🌿">🌿 Gardener</option>
-                </select>
+                <label>Category Image</label>
+                <div class="drop-area" id="categoryDropArea">
+                    <span class="upload-icon">📸</span>
+                    <p>Drag & drop image here or click to upload</p>
+                    <p style="font-size: 12px;">Supports: JPG, PNG, WebP (Max 2MB)</p>
+                </div>
+                <input type="file" name="category_image" id="categoryImageInput" accept="image/*"
+                    style="display: none;">
+                <div id="categoryImagePreview" style="display: none; text-align: center; margin-top: 15px;">
+                    <div class="image-preview">
+                        <img id="categoryPreviewImg" src="#" alt="Preview">
+                        <button type="button" class="remove-image" onclick="removeCategoryImage()">×</button>
+                    </div>
+                </div>
             </div>
+
             <div class="form-group">
                 <label>Status</label>
                 <select name="status">
@@ -534,184 +657,105 @@
     </div>
 </div>
 
-<!-- Add Sub-Category Modal -->
-<div class="modal" id="subModal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2>📋 Add New Sub-Category</h2>
-            <button onclick="closeSubModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
-        </div>
-        <form method="POST" action="{% url 'services' %}">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="add_subcategory">
-            <div class="form-group">
-                <label>Select Category *</label>
-                <select name="category_id" required>
-                    <option value="">-- Select Category --</option>
-                    {% for category in categories %}
-                    <option value="{{ category.id }}">{{ category.icon }} {{ category.name }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Sub-Category Name *</label>
-                <input type="text" name="sub_name" required placeholder="e.g., Wiring, Fan Installation, Pipe Repair">
-            </div>
-            <div class="form-group">
-                <label>Status</label>
-                <select name="is_active">
-                    <option value="true">Active</option>
-                    <option value="false">Inactive</option>
-                </select>
-            </div>
-            <button type="submit" class="btn-submit">Add Sub-Category</button>
-            <button type="button" onclick="closeSubModal()" class="btn-cancel">Cancel</button>
-        </form>
-    </div>
-</div>
-
 <script>
-    // Modal Functions
+    // ==================== MODAL FUNCTIONS ====================
     function openCategoryModal() {
         document.getElementById('categoryModal').classList.add('open');
     }
-    
+
     function closeCategoryModal() {
         document.getElementById('categoryModal').classList.remove('open');
+        resetCategoryUpload();
     }
-    
-    function openSubModal() {
-        document.getElementById('subModal').classList.add('open');
-    }
-    
-    function closeSubModal() {
-        document.getElementById('subModal').classList.remove('open');
-    }
-    
-    // Alias functions for the onclick handlers
-    function openModal() {
-        openCategoryModal();
-    }
-    
-    function openSubCategoryModal() {
-        openSubModal();
-    }
-    
-    // ===== Tab switching =====
-    function switchTab(tab, event) {
-        // Update tab content visibility
-        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById('tab-' + tab).classList.add('active');
-        
-        // Update active button styling
-        if (event && event.target) {
-            event.target.classList.add('active');
-        } else {
-            // Fallback if event is not available
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => {
-                if (btn.textContent.toLowerCase().includes(tab)) {
-                    btn.classList.add('active');
-                }
-            });
-        }
 
-        // ✅ Show/hide buttons based on active tab
-        const addCategoryBtn = document.getElementById('btn-add-category');
-        const addSubCategoryBtn = document.getElementById('btn-add-subcategory');
-        
-        if (tab === 'categories') {
-            // Categories tab active - show Add Category, hide Add Sub Category
-            if (addCategoryBtn) addCategoryBtn.style.display = 'block';
-            if (addSubCategoryBtn) addSubCategoryBtn.style.display = 'none';
-        } else if (tab === 'subcategories') {
-            // Sub-categories tab active - hide Add Category, show Add Sub Category
-            if (addCategoryBtn) addCategoryBtn.style.display = 'none';
-            if (addSubCategoryBtn) addSubCategoryBtn.style.display = 'block';
+    // ==================== DRAG & DROP FOR CATEGORY ====================
+    const categoryDropArea = document.getElementById('categoryDropArea');
+    const categoryImageInput = document.getElementById('categoryImageInput');
+    let categoryFile = null;
+
+    if (categoryDropArea) {
+        categoryDropArea.addEventListener('click', () => categoryImageInput.click());
+
+        categoryDropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            categoryDropArea.classList.add('drag-over');
+        });
+
+        categoryDropArea.addEventListener('dragleave', () => {
+            categoryDropArea.classList.remove('drag-over');
+        });
+
+        categoryDropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            categoryDropArea.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                categoryImageInput.files = files;
+                handleCategoryImage(files[0]);
+            }
+        });
+    }
+
+    if (categoryImageInput) {
+        categoryImageInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleCategoryImage(e.target.files[0]);
+            }
+        });
+    }
+
+    function handleCategoryImage(file) {
+        if (file && file.type.startsWith('image/')) {
+            categoryFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('categoryPreviewImg').src = e.target.result;
+                document.getElementById('categoryImagePreview').style.display = 'block';
+                categoryDropArea.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            alert('Please upload a valid image file (JPG, PNG, WebP)');
         }
     }
-    
-    // Filter Functions for Categories
+
+    function removeCategoryImage() {
+        categoryFile = null;
+        categoryImageInput.value = '';
+        document.getElementById('categoryImagePreview').style.display = 'none';
+        categoryDropArea.style.display = 'block';
+    }
+
+    function resetCategoryUpload() {
+        categoryFile = null;
+        categoryImageInput.value = '';
+        document.getElementById('categoryImagePreview').style.display = 'none';
+        categoryDropArea.style.display = 'block';
+    }
+
+    // ==================== FILTER FUNCTIONS ====================
     function filterCategories(searchText) {
         const cards = document.querySelectorAll('#categoriesGrid .service-card');
         const searchLower = searchText.toLowerCase();
-        
         cards.forEach(card => {
             const name = card.getAttribute('data-name') || '';
-            if (name.includes(searchLower)) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
+            card.style.display = name.includes(searchLower) ? '' : 'none';
         });
     }
-    
+
     function filterCategoriesByStatus(status) {
         const cards = document.querySelectorAll('#categoriesGrid .service-card');
-        
         cards.forEach(card => {
             const cardStatus = card.getAttribute('data-status');
-            if (!status || cardStatus === status) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
+            card.style.display = (!status || cardStatus === status) ? '' : 'none';
         });
     }
-    
-    // Filter Functions for Sub-Categories
-    function filterSubcategories(searchText) {
-        const cards = document.querySelectorAll('#subcategoriesGrid .service-card');
-        const searchLower = searchText.toLowerCase();
-        
-        cards.forEach(card => {
-            const name = card.getAttribute('data-name') || '';
-            const category = card.getAttribute('data-category') || '';
-            if (name.includes(searchLower) || category.includes(searchLower)) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    }
-    
-    function filterSubcategoriesByStatus(status) {
-        const cards = document.querySelectorAll('#subcategoriesGrid .service-card');
-        
-        cards.forEach(card => {
-            const cardStatus = card.getAttribute('data-status');
-            if (!status || cardStatus === status) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    }
-    
-    // Close modals on outside click
-    window.onclick = function(e) {
+
+    // ==================== CLOSE MODALS ON OUTSIDE CLICK ====================
+    window.onclick = function (e) {
         const categoryModal = document.getElementById('categoryModal');
-        const subModal = document.getElementById('subModal');
-        
         if (e.target === categoryModal) closeCategoryModal();
-        if (e.target === subModal) closeSubModal();
     }
-    
-    // Initialize button visibility on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        // Check which tab is active on page load
-        const activeTab = document.querySelector('.tab-content.active');
-        if (activeTab) {
-            if (activeTab.id === 'tab-categories') {
-                document.getElementById('btn-add-category').style.display = 'block';
-                document.getElementById('btn-add-subcategory').style.display = 'none';
-            } else if (activeTab.id === 'tab-subcategories') {
-                document.getElementById('btn-add-category').style.display = 'none';
-                document.getElementById('btn-add-subcategory').style.display = 'block';
-            }
-        }
-    });
 </script>
 
 {% endblock %}

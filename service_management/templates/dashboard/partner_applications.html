@@ -1,0 +1,1392 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block title %}Partner Applications | ServiceMS{% endblock %}
+
+{% block content %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface2: #eaf2fb;
+        --border: #d0e3f5;
+        --accent: #1e88e5;
+        --accent2: #1565c0;
+        --success: #22d172;
+        --warning: #f5a623;
+        --danger: #ff4d6d;
+        --text: #1a1a2e;
+        --muted: #888888;
+        --font-head: 'Poppins', sans-serif;
+        --font-body: 'DM Sans', sans-serif;
+    }
+
+    body {
+        background: var(--bg);
+        font-family: var(--font-body);
+        color: var(--text);
+    }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+        margin-bottom: 28px;
+    }
+
+    .page-header h1 {
+        font-family: var(--font-head);
+        color: var(--accent);
+        font-size: 2rem;
+    }
+
+    .page-header p {
+        color: var(--muted);
+        margin-top: 6px;
+    }
+
+    /* ===== TAB STYLES ===== */
+    .partner-tabs {
+        display: flex;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 40px;
+        /* Pill-shaped container */
+        padding: 4px;
+        margin-bottom: 18px;
+        gap: 4px;
+        width: fit-content;
+    }
+
+    .tab-btn {
+        padding: 8px 24px;
+        border: none;
+        background: transparent;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: var(--font-body);
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .tab-btn i {
+        font-size: 16px;
+    }
+
+    .tab-btn:hover {
+        background: rgba(30, 136, 229, 0.1);
+        color: var(--accent);
+    }
+
+    .tab-btn.active {
+        background: var(--accent);
+        color: white;
+        box-shadow: 0 2px 8px rgba(30, 136, 229, 0.3);
+    }
+
+    /* ===== STATS ROW ===== */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(30, 136, 229, 0.15);
+        border-color: var(--accent);
+    }
+
+    .stat-card.active {
+        border-color: var(--accent);
+        background: var(--surface2);
+    }
+
+    .stat-value {
+        font-family: var(--font-head);
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+    }
+
+    .stat-card:nth-child(1) .stat-value {
+        color: var(--accent);
+    }
+
+    .stat-card:nth-child(2) .stat-value {
+        color: var(--warning);
+    }
+
+    .stat-card:nth-child(3) .stat-value {
+        color: var(--success);
+    }
+
+    .stat-card:nth-child(4) .stat-value {
+        color: var(--accent2);
+    }
+
+    .stat-card:nth-child(5) .stat-value {
+        color: var(--danger);
+    }
+
+    /* ===== CARD ===== */
+    .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(30, 136, 229, 0.08);
+        margin-bottom: 24px;
+    }
+
+    .card-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface2);
+        border-radius: 14px 14px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .card-header h3 {
+        font-family: var(--font-head);
+        color: var(--accent);
+    }
+
+    .card-body {
+        padding: 24px;
+    }
+
+    /* ===== FILTER BAR ===== */
+    .filter-bar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+        padding: 9px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: var(--font-body);
+        outline: none;
+        transition: border-color 0.2s;
+        background: white;
+    }
+
+    .filter-bar input {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .filter-bar input:focus,
+    .filter-bar select:focus {
+        border-color: var(--accent);
+    }
+
+    .reset-btn {
+        padding: 9px 20px;
+        background: #f0f0f0;
+        color: #666;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .reset-btn:hover {
+        background: #e0e0e0;
+    }
+
+    /* ===== TABLE ===== */
+    .applications-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .applications-table th {
+        text-align: left;
+        padding: 14px 12px;
+        background: #f8f9fa;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .applications-table td {
+        padding: 14px 12px;
+        font-size: 13px;
+        color: var(--text);
+        border-bottom: 1px solid #f0f0f0;
+        vertical-align: middle;
+    }
+
+    .applications-table tr:hover {
+        background: #fafbfc;
+    }
+
+    /* ===== STATUS BADGES ===== */
+    .status-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        display: inline-block;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: rgba(245, 166, 35, 0.12);
+        color: #c47d00;
+    }
+
+    .status-reviewed {
+        background: rgba(30, 136, 229, 0.12);
+        color: var(--accent);
+    }
+
+    .status-approved {
+        background: rgba(34, 209, 114, 0.12);
+        color: #15a058;
+    }
+
+    .status-rejected {
+        background: rgba(255, 77, 109, 0.12);
+        color: #cc2244;
+    }
+
+    /* ===== 3-DOT MENU ===== */
+    .menu-container {
+        position: relative;
+    }
+
+    .dot-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 5px 10px;
+        color: var(--muted);
+        transition: all 0.2s;
+        border-radius: 6px;
+    }
+
+    .dot-btn:hover {
+        background: var(--surface2);
+        color: var(--accent);
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        min-width: 160px;
+        display: none;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 10px 16px;
+        text-decoration: none;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+
+    .dropdown-menu a:hover {
+        background: var(--surface2);
+        color: var(--accent);
+    }
+
+    /* == edit statu popup ===*/
+    #statusEditModal .modal-container {
+        max-width: 550px;
+    }
+
+    #statusEditModal .modal-header {
+        background: linear-gradient(135deg, #1e88e5, #1565c0);
+        color: white;
+        border-radius: 16px 16px 0 0;
+        padding: 20px 24px;
+    }
+
+    #statusEditModal .modal-header h3 {
+        color: white;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #statusEditModal .close-modal {
+        color: white;
+        opacity: 0.8;
+    }
+
+    #statusEditModal .close-modal:hover {
+        color: white;
+        opacity: 1;
+    }
+
+    .status-select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-size: 14px;
+        font-family: var(--font-body);
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .status-select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.1);
+    }
+
+    .status-option-pending {
+        color: #f59e0b;
+        font-weight: 600;
+    }
+
+    .status-option-reviewed {
+        color: #1e88e5;
+        font-weight: 600;
+    }
+
+    .status-option-approved {
+        color: #22c55e;
+        font-weight: 600;
+    }
+
+    .status-option-rejected {
+        color: #ef4444;
+        font-weight: 600;
+    }
+
+    .info-row {
+        background: #f8f9fa;
+        padding: 12px 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    .current-status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 8px;
+    }
+
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-size: 13px;
+        font-family: var(--font-body);
+        resize: vertical;
+        transition: all 0.3s;
+    }
+
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.1);
+    }
+
+    .btn-update {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s;
+    }
+
+    .btn-update:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+    }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: #666;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+        background: #e0e0e0;
+    }
+
+
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-overlay.open {
+        display: flex;
+    }
+
+    .modal-container {
+        background: white;
+        border-radius: 16px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 85vh;
+        overflow-y: auto;
+        animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        color: var(--accent);
+        font-family: var(--font-head);
+    }
+
+    .modal-body {
+        padding: 24px;
+    }
+
+    .modal-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+
+    .btn-update {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: #666;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .close-modal {
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--muted);
+        transition: all 0.2s;
+    }
+
+    .close-modal:hover {
+        color: var(--danger);
+        transform: rotate(90deg);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: var(--muted);
+    }
+
+    /* View Details Modal Specific Styles */
+    .detail-section {
+        margin-bottom: 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .detail-section-header {
+        background: var(--surface2);
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--accent);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+    }
+
+    .detail-field {
+        padding: 10px 16px;
+        border-bottom: 1px solid #f0f0f0;
+        border-right: 1px solid #f0f0f0;
+    }
+
+    .detail-field:nth-child(even) {
+        border-right: none;
+    }
+
+    .detail-field.full-width {
+        grid-column: 1 / -1;
+        border-right: none;
+    }
+
+    .detail-field label {
+        display: block;
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    .detail-field .field-value {
+        font-size: 14px;
+        color: #1a2a3a;
+        font-weight: 500;
+        word-break: break-word;
+    }
+
+    .detail-field .field-value.empty {
+        color: #bbb;
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+        border-radius: 10px;
+    }
+
+    .profile-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: white;
+        font-weight: bold;
+    }
+
+    .profile-info h3 {
+        margin: 0 0 5px 0;
+        font-size: 20px;
+        color: var(--text);
+    }
+
+    .profile-info p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .status-badge-large {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .applications-table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        .partner-tabs {
+            flex-direction: column;
+        }
+
+        .card-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-field {
+            border-right: none;
+        }
+
+        .profile-header {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
+    <h1>📝 Partner Onboarding</h1>
+    <p>Review and manage partner registration requests</p>
+</div>
+
+<!-- Tab Navigation -->
+<div class="partner-tabs">
+    <button class="tab-btn active" id="soloTabBtn" onclick="switchTab('solo')">
+        <i class="fas fa-user"></i> Solo Partner Applications
+    </button>
+    <button class="tab-btn" id="corporateTabBtn" onclick="switchTab('corporate')">
+        <i class="fas fa-building"></i> Corporate Partner Applications
+    </button>
+</div>
+
+<!-- Stats Cards for Solo -->
+<div id="soloStats" class="stats-row">
+    <div class="stat-card" onclick="filterByStatus('solo', 'all')">
+        <div class="stat-value" id="soloTotalCount">{{ solo_total|default:"0" }}</div>
+        <div class="stat-label">Total</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('solo', 'pending')">
+        <div class="stat-value" id="soloPendingCount">{{ solo_pending|default:"0" }}</div>
+        <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('solo', 'reviewed')">
+        <div class="stat-value" id="soloReviewedCount">{{ solo_reviewed|default:"0" }}</div>
+        <div class="stat-label">Reviewed</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('solo', 'approved')">
+        <div class="stat-value" id="soloApprovedCount">{{ solo_approved|default:"0" }}</div>
+        <div class="stat-label">Approved</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('solo', 'rejected')">
+        <div class="stat-value" id="soloRejectedCount">{{ solo_rejected|default:"0" }}</div>
+        <div class="stat-label">Rejected</div>
+    </div>
+</div>
+
+<!-- Stats Cards for Corporate (Hidden initially) -->
+<div id="corporateStats" class="stats-row" style="display: none;">
+    <div class="stat-card" onclick="filterByStatus('corporate', 'all')">
+        <div class="stat-value" id="corpTotalCount">{{ corp_total|default:"0" }}</div>
+        <div class="stat-label">Total</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('corporate', 'pending')">
+        <div class="stat-value" id="corpPendingCount">{{ corp_pending|default:"0" }}</div>
+        <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('corporate', 'reviewed')">
+        <div class="stat-value" id="corpReviewedCount">{{ corp_reviewed|default:"0" }}</div>
+        <div class="stat-label">Reviewed</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('corporate', 'approved')">
+        <div class="stat-value" id="corpApprovedCount">{{ corp_approved|default:"0" }}</div>
+        <div class="stat-label">Approved</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('corporate', 'rejected')">
+        <div class="stat-value" id="corpRejectedCount">{{ corp_rejected|default:"0" }}</div>
+        <div class="stat-label">Rejected</div>
+    </div>
+</div>
+
+<!-- Solo Applications Card -->
+<div id="soloCard" class="card">
+    <div class="card-header">
+        <h3>Solo Partner Applications List</h3>
+    </div>
+    <div class="card-body">
+        <div class="filter-bar">
+            <input type="text" id="soloSearchInput" placeholder="🔍 Search by name, email or phone..."
+                onkeyup="filterTable('solo')">
+            <select id="soloStatusFilter" onchange="filterTable('solo')">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+            <button class="reset-btn" onclick="resetFilters('solo')">Reset</button>
+        </div>
+
+        <table class="applications-table" id="soloTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Applicant</th>
+                    <th>Service</th>
+                    <th>Experience</th>
+                    <th>Location</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                    <th style="width: 50px;"></th>
+                </tr>
+            </thead>
+            <tbody id="soloTableBody">
+                {% for app in solo_applications %}
+                <tr data-status="{{ app.status }}" data-id="{{ app.id }}" data-type="solo"
+                    data-name="{{ app.full_name }}" data-email="{{ app.email }}" data-phone="{{ app.phone }}"
+                    data-dob="{{ app.dob|date:'d M Y'|default:'' }}" data-service="{{ app.service_category }}"
+                    data-experience="{{ app.experience }}" data-skills="{{ app.skills }}"
+                    data-address="{{ app.address }}" data-city="{{ app.city }}" data-radius="{{ app.service_radius }}"
+                    data-work-start="{{ app.work_start|time:'h:i A' }}" data-work-end="{{ app.work_end|time:'h:i A' }}"
+                    data-working-days="{{ app.working_days }}" data-max-jobs="{{ app.max_jobs_per_day }}"
+                    data-base-charge="{{ app.base_charge }}" data-hourly-rate="{{ app.hourly_rate }}"
+                    data-account="{{ app.bank_account_number }}" data-ifsc="{{ app.ifsc_code }}"
+                    data-upi="{{ app.upi_id }}" data-created="{{ app.created_at|date:'d M Y' }}">
+                    <td><strong>#{{ app.id }}</strong></td>
+                    <td>
+                        <strong>{{ app.full_name }}</strong><br>
+                        <small style="color: #888;">{{ app.email }} | {{ app.phone }}</small>
+                    </td>
+                    <td>{{ app.service_category }}</td>
+                    <td>{{ app.experience }} years</td>
+                    <td>{{ app.city }}</td>
+                    <td>{{ app.created_at|date:"d M Y" }}</td>
+                    <td><span class="status-badge status-{{ app.status }}">{{ app.status|title }}</span></td>
+                    <td class="menu-container">
+                        <button class="dot-btn" onclick="toggleMenu(event, {{ app.id }}, 'solo')">⋮</button>
+                        <div class="dropdown-menu" id="menu-solo-{{ app.id }}">
+                            <a onclick="viewDetails({{ app.id }}, 'solo')">👁️ View Details</a>
+                            <a
+                                onclick="openStatusEdit({{ app.id }}, 'solo', '{{ app.full_name }}', '{{ app.status }}')">✏️
+                                Edit Status</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-state">No solo partner applications found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Corporate Applications Card (Hidden initially) -->
+<div id="corporateCard" class="card" style="display: none;">
+    <div class="card-header">
+        <h3>Corporate Partner Applications List</h3>
+    </div>
+    <div class="card-body">
+        <div class="filter-bar">
+            <input type="text" id="corpSearchInput" placeholder="🔍 Search by company name..."
+                onkeyup="filterTable('corporate')">
+            <select id="corpStatusFilter" onchange="filterTable('corporate')">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+            <button class="reset-btn" onclick="resetFilters('corporate')">Reset</button>
+        </div>
+
+        <table class="applications-table" id="corpTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Company Name</th>
+                    <th>Authorized Person</th>
+                    <th>Services</th>
+                    <th>Location</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                    <th style="width: 50px;"></th>
+                </tr>
+            </thead>
+            <tbody id="corpTableBody">
+                {% for app in corporate_applications %}
+                <tr data-status="{{ app.status }}" data-id="{{ app.id }}" data-type="corporate"
+                    data-company="{{ app.company_name }}" data-auth="{{ app.auth_person_name }}"
+                    data-email="{{ app.company_email }}" data-phone="{{ app.company_phone }}"
+                    data-gst="{{ app.gst_number }}" data-pan="{{ app.company_pan }}" data-year="{{ app.year_estd }}"
+                    data-services="{{ app.service_categories }}" data-employees="{{ app.employee_count }}"
+                    data-address="{{ app.office_address }}" data-city="{{ app.city }}"
+                    data-created="{{ app.created_at|date:'d M Y' }}">
+                    <td><strong>#{{ app.id }}</strong></td>
+                    <td><strong>{{ app.company_name }}</strong><br><small>{{ app.company_email }} | {{ app.company_phone
+                            }}</small></td>
+                    <td>{{ app.auth_person_name }}<br><small>{{ app.designation }}</small></td>
+                    <td>{{ app.service_categories|truncatechars:30 }}</td>
+                    <td>{{ app.city }}</td>
+                    <td>{{ app.created_at|date:"d M Y" }}</td>
+                    <td><span class="status-badge status-{{ app.status }}">{{ app.status|title }}</span></td>
+                    <td class="menu-container">
+                        <button class="dot-btn" onclick="toggleMenu(event, {{ app.id }}, 'corporate')">⋮</button>
+                        <div class="dropdown-menu" id="menu-corp-{{ app.id }}">
+                            <a onclick="viewDetails({{ app.id }}, 'corporate')">👁️ View Details</a>
+                            <a
+                                onclick="openStatusEdit({{ app.id }}, 'corporate', '{{ app.company_name }}', '{{ app.status }}')">✏️
+                                Edit Status</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-state">No corporate partner applications found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- View Details Modal -->
+<div id="viewDetailsModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="fas fa-user-circle"></i> Application Details</h3>
+            <span class="close-modal" onclick="closeModal('viewDetailsModal')">&times;</span>
+        </div>
+        <div class="modal-body" id="viewDetailsBody">
+            <!-- Dynamic content loaded by JavaScript -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('viewDetailsModal')">Close</button>
+            <button class="btn-update" id="viewDetailsEditBtn" onclick="openStatusEditFromView()">✏️ Edit
+                Status</button>
+        </div>
+    </div>
+</div>
+
+<!-- Status Edit Modal -->
+<div id="statusEditModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3>
+                <i class="fas fa-edit"></i> Update Application Status
+            </h3>
+            <span class="close-modal" onclick="closeModal('statusEditModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="info-row">
+                <span class="info-label">Application ID:</span>
+                <span class="info-value" id="editAppId" style="color: var(--accent); font-weight: 700;">#---</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Applicant Name:</span>
+                <span class="info-value" id="editAppName" style="font-weight: 600;">---</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Current Status:</span>
+                <span class="info-value" id="currentStatusDisplay"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Change Status <span style="color: #ef4444;">*</span></label>
+                <select id="editStatus" class="status-select">
+                    <option value="pending" class="status-option-pending">⏳ Pending Review</option>
+                    <option value="reviewed" class="status-option-reviewed">📋 Reviewed</option>
+                    <option value="approved" class="status-option-approved">✅ Approved</option>
+                    <option value="rejected" class="status-option-rejected">❌ Rejected</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Admin Notes</label>
+                <textarea id="editNotes" rows="4" placeholder="Add notes about this status change..."></textarea>
+            </div>
+
+            <div class="info-row" style="background: #fff3e0; margin-top: 15px;">
+                <span class="info-label" style="color: #f59e0b;">
+                    <i class="fas fa-info-circle"></i> Note:
+                </span>
+                <span class="info-value" style="font-size: 12px; color: #666;">
+                    Changing status to "Approved" will automatically create a partner account.
+                </span>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('statusEditModal')">Cancel</button>
+            <button class="btn-update" onclick="confirmStatusUpdate()">
+                <i class="fas fa-save"></i> Update Status
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentEditAppId = null;
+    let currentEditType = null;
+    let currentViewAppId = null;
+    let currentViewType = null;
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tab) {
+        if (tab === 'solo') {
+            document.getElementById('soloTabBtn').classList.add('active');
+            document.getElementById('corporateTabBtn').classList.remove('active');
+            document.getElementById('soloStats').style.display = 'grid';
+            document.getElementById('corporateStats').style.display = 'none';
+            document.getElementById('soloCard').style.display = 'block';
+            document.getElementById('corporateCard').style.display = 'none';
+        } else {
+            document.getElementById('corporateTabBtn').classList.add('active');
+            document.getElementById('soloTabBtn').classList.remove('active');
+            document.getElementById('soloStats').style.display = 'none';
+            document.getElementById('corporateStats').style.display = 'grid';
+            document.getElementById('soloCard').style.display = 'none';
+            document.getElementById('corporateCard').style.display = 'block';
+        }
+    }
+
+    // ==================== FILTER FUNCTIONS ====================
+    function filterTable(type) {
+        const searchTerm = document.getElementById(type === 'solo' ? 'soloSearchInput' : 'corpSearchInput').value.toLowerCase();
+        const statusFilter = document.getElementById(type === 'solo' ? 'soloStatusFilter' : 'corpStatusFilter').value;
+        const rows = document.querySelectorAll(type === 'solo' ? '#soloTableBody tr' : '#corpTableBody tr');
+
+        rows.forEach(row => {
+            if (row.cells.length === 1) return;
+            const text = row.innerText.toLowerCase();
+            const status = row.dataset.status || '';
+            const matchesSearch = text.includes(searchTerm);
+            const matchesStatus = statusFilter === 'all' || status === statusFilter;
+            row.style.display = (matchesSearch && matchesStatus) ? '' : 'none';
+        });
+    }
+
+    function resetFilters(type) {
+        if (type === 'solo') {
+            document.getElementById('soloSearchInput').value = '';
+            document.getElementById('soloStatusFilter').value = 'all';
+        } else {
+            document.getElementById('corpSearchInput').value = '';
+            document.getElementById('corpStatusFilter').value = 'all';
+        }
+        filterTable(type);
+    }
+
+    function filterByStatus(type, status) {
+        if (type === 'solo') {
+            document.getElementById('soloStatusFilter').value = status;
+            filterTable('solo');
+        } else {
+            document.getElementById('corpStatusFilter').value = status;
+            filterTable('corporate');
+        }
+    }
+
+    // ==================== 3-DOT MENU ====================
+    function toggleMenu(event, appId, type) {
+        event.stopPropagation();
+        const menuId = type === 'solo' ? `menu-solo-${appId}` : `menu-corp-${appId}`;
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            if (menu.id !== menuId) menu.classList.remove('show');
+        });
+        const menu = document.getElementById(menuId);
+        if (menu) menu.classList.toggle('show');
+    }
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+    });
+
+    // ==================== VIEW DETAILS ====================
+    function viewDetails(appId, type) {
+        currentViewAppId = appId;
+        currentViewType = type;
+
+        const row = document.querySelector(`tr[data-id="${appId}"]`);
+        if (!row) return;
+
+        const data = row.dataset;
+        const modalBody = document.getElementById('viewDetailsBody');
+
+        if (type === 'solo') {
+            modalBody.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar">${getInitials(data.name)}</div>
+                    <div class="profile-info">
+                        <h3>${escapeHtml(data.name)}</h3>
+                        <p>${escapeHtml(data.email)} | ${escapeHtml(data.phone)}</p>
+                        <span class="status-badge status-${data.status} status-badge-large">${data.status?.toUpperCase() || 'PENDING'}</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">📋 Personal Information</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Full Name</label><div class="field-value">${escapeHtml(data.name || '-')}</div></div>
+                        <div class="detail-field"><label>Email Address</label><div class="field-value">${escapeHtml(data.email || '-')}</div></div>
+                        <div class="detail-field"><label>Phone Number</label><div class="field-value">${escapeHtml(data.phone || '-')}</div></div>
+                        <div class="detail-field"><label>Date of Birth</label><div class="field-value">${data.dob || 'Not provided'}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">🔧 Professional Information</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Service Category</label><div class="field-value">${escapeHtml(data.service || '-')}</div></div>
+                        <div class="detail-field"><label>Experience</label><div class="field-value">${data.experience || '0'} years</div></div>
+                        <div class="detail-field full-width"><label>Skills</label><div class="field-value">${escapeHtml(data.skills || 'Not specified')}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">📍 Location</div>
+                    <div class="detail-grid">
+                        <div class="detail-field full-width"><label>Address</label><div class="field-value">${escapeHtml(data.address || '-')}</div></div>
+                        <div class="detail-field"><label>City</label><div class="field-value">${escapeHtml(data.city || '-')}</div></div>
+                        <div class="detail-field"><label>Service Radius</label><div class="field-value">${data.radius || '10'} km</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">⏰ Availability</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Work Start</label><div class="field-value">${data.workStart || '09:00 AM'}</div></div>
+                        <div class="detail-field"><label>Work End</label><div class="field-value">${data.workEnd || '06:00 PM'}</div></div>
+                        <div class="detail-field"><label>Working Days</label><div class="field-value">${data.workingDays || 'Not specified'}</div></div>
+                        <div class="detail-field"><label>Max Jobs/Day</label><div class="field-value">${data.maxJobs || '5'}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">💰 Pricing</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Base Charge</label><div class="field-value">₹${data.baseCharge || '0'}</div></div>
+                        <div class="detail-field"><label>Hourly Rate</label><div class="field-value">₹${data.hourlyRate || '0'}/hr</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">🏦 Bank Details</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Account Number</label><div class="field-value">${data.account || 'Not provided'}</div></div>
+                        <div class="detail-field"><label>IFSC Code</label><div class="field-value">${data.ifsc || 'Not provided'}</div></div>
+                        <div class="detail-field"><label>UPI ID</label><div class="field-value">${data.upi || 'Not provided'}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">📅 Application Info</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Applied On</label><div class="field-value">${data.created || '-'}</div></div>
+                    </div>
+                </div>
+            `;
+        } else {
+            modalBody.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar">${getInitials(data.company)}</div>
+                    <div class="profile-info">
+                        <h3>${escapeHtml(data.company)}</h3>
+                        <p>${escapeHtml(data.email)} | ${escapeHtml(data.phone)}</p>
+                        <span class="status-badge status-${data.status} status-badge-large">${data.status?.toUpperCase() || 'PENDING'}</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">🏢 Company Information</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Company Name</label><div class="field-value">${escapeHtml(data.company || '-')}</div></div>
+                        <div class="detail-field"><label>Email</label><div class="field-value">${escapeHtml(data.email || '-')}</div></div>
+                        <div class="detail-field"><label>Phone</label><div class="field-value">${escapeHtml(data.phone || '-')}</div></div>
+                        <div class="detail-field"><label>GST Number</label><div class="field-value">${data.gst || 'Not provided'}</div></div>
+                        <div class="detail-field"><label>Company PAN</label><div class="field-value">${data.pan || 'Not provided'}</div></div>
+                        <div class="detail-field"><label>Year Established</label><div class="field-value">${data.year || 'Not provided'}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">👤 Authorized Person</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Name</label><div class="field-value">${escapeHtml(data.auth || '-')}</div></div>
+                        <div class="detail-field"><label>Designation</label><div class="field-value">${data.designation || 'Not specified'}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">🔧 Business Services</div>
+                    <div class="detail-grid">
+                        <div class="detail-field full-width"><label>Service Categories</label><div class="field-value">${escapeHtml(data.services || '-')}</div></div>
+                        <div class="detail-field"><label>Employees</label><div class="field-value">${data.employees || '0'}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">📍 Location</div>
+                    <div class="detail-grid">
+                        <div class="detail-field full-width"><label>Office Address</label><div class="field-value">${escapeHtml(data.address || '-')}</div></div>
+                        <div class="detail-field"><label>City</label><div class="field-value">${escapeHtml(data.city || '-')}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-section-header">📅 Application Info</div>
+                    <div class="detail-grid">
+                        <div class="detail-field"><label>Applied On</label><div class="field-value">${data.created || '-'}</div></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.getElementById('viewDetailsModal').classList.add('open');
+    }
+
+    function openStatusEditFromView() {
+        closeModal('viewDetailsModal');
+        openStatusEdit(currentViewAppId, currentViewType,
+            currentViewType === 'solo' ?
+                document.querySelector(`tr[data-id="${currentViewAppId}"]`).dataset.name :
+                document.querySelector(`tr[data-id="${currentViewAppId}"]`).dataset.company,
+            document.querySelector(`tr[data-id="${currentViewAppId}"]`).dataset.status
+        );
+    }
+
+    // ==================== STATUS EDIT FUNCTIONS ====================
+    function openStatusEdit(appId, type, name, currentStatus) {
+        currentEditAppId = appId;
+        currentEditType = type;
+
+        // Update modal with current info
+        document.getElementById('editAppId').innerHTML = `<span style="color: #1e88e5; font-weight: 700;">#${appId}</span>`;
+        document.getElementById('editAppName').innerHTML = `<span style="font-weight: 600;">${escapeHtml(name)}</span>`;
+
+        // Display current status with color
+        let statusColor = '';
+        let statusIcon = '';
+        let statusText = currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1);
+
+        switch (currentStatus) {
+            case 'pending':
+                statusColor = '#f59e0b';
+                statusIcon = '⏳';
+                break;
+            case 'reviewed':
+                statusColor = '#1e88e5';
+                statusIcon = '📋';
+                break;
+            case 'approved':
+                statusColor = '#22c55e';
+                statusIcon = '✅';
+                break;
+            case 'rejected':
+                statusColor = '#ef4444';
+                statusIcon = '❌';
+                break;
+        }
+
+        document.getElementById('currentStatusDisplay').innerHTML = `<span class="current-status-badge" style="background: ${statusColor}20; color: ${statusColor}; border: 1px solid ${statusColor}40;">${statusIcon} ${statusText}</span>`;
+        document.getElementById('editStatus').value = currentStatus;
+        document.getElementById('editNotes').value = '';
+        document.getElementById('statusEditModal').classList.add('open');
+    }
+
+    function confirmStatusUpdate() {
+        const newStatus = document.getElementById('editStatus').value;
+        const notes = document.getElementById('editNotes').value;
+
+        // Show loading state on button
+        const updateBtn = document.querySelector('#statusEditModal .btn-update');
+        const originalText = updateBtn.innerHTML;
+        updateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+        updateBtn.disabled = true;
+
+        fetch(`/partners/application/${currentEditAppId}/update/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': getCsrfToken()
+            },
+            body: `status=${newStatus}&admin_notes=${encodeURIComponent(notes)}&type=${currentEditType}`
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    let successMessage = `✅ Status updated to ${newStatus.toUpperCase()} successfully!`;
+                    if (newStatus === 'approved') {
+                        successMessage += '\n\n🎉 Partner account has been created. Login credentials have been sent to the partner\'s email.';
+                    }
+                    alert(successMessage);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                alert('Network error. Please try again.');
+            })
+            .finally(() => {
+                updateBtn.innerHTML = originalText;
+                updateBtn.disabled = false;
+            });
+
+        closeModal('statusEditModal');
+    }
+
+    // ==================== UTILITY FUNCTIONS ====================
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('open');
+    }
+
+    function getCsrfToken() {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, 10) === 'csrftoken=') {
+                    cookieValue = decodeURIComponent(cookie.substring(10));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function getInitials(name) {
+        if (!name) return '?';
+        return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function (event) {
+        const modals = ['viewDetailsModal', 'statusEditModal'];
+        modals.forEach(id => {
+            const modal = document.getElementById(id);
+            if (event.target === modal) closeModal(id);
+        });
+    }
+</script>
+
+{% endblock %}

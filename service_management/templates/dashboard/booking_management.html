@@ -1,11 +1,16 @@
-
 {% extends 'layout/base.html' %}
-{% block title %}Booking Management | ServiceMS{% endblock %}
+{% load static %}
+
+{% block title %}Booking Management | Sahayak{% endblock %}
+
 {% block content %}
-{% include 'layout/topbar.html' %}
 
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
     :root {
         --bg: #f4f6f8;
@@ -14,104 +19,99 @@
         --border: #d0e3f5;
         --accent: #1e88e5;
         --accent2: #1565c0;
-        --success: #22c55e;
-        --warning: #f59e0b;
-        --danger: #ef4444;
-        --purple: #8b5cf6;
-        --orange: #f97316;
+        --success: #22d172;
+        --warning: #f5a623;
+        --danger: #ff4d6d;
         --text: #1a1a2e;
         --muted: #888888;
         --font-head: 'Poppins', sans-serif;
         --font-body: 'DM Sans', sans-serif;
     }
 
-    body { background: var(--bg); font-family: var(--font-body); color: var(--text); }
+    body {
+        background: var(--bg);
+        font-family: var(--font-body);
+        color: var(--text);
+    }
 
     /* ===== PAGE HEADER ===== */
     .page-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
         margin-bottom: 28px;
-        flex-wrap: wrap;
-        gap: 12px;
     }
 
-    .page-header h1 { font-family: var(--font-head); color: var(--accent); font-size: 2rem; }
-    .page-header p  { color: var(--muted); margin-top: 6px; font-size: 14px; }
-
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .btn-primary {
-        padding: 11px 22px;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        color: white; border: none; border-radius: 10px;
-        font-size: 14px; font-weight: 600; font-family: var(--font-body);
-        cursor: pointer; box-shadow: 0 4px 12px rgba(30,136,229,0.3);
-        transition: 0.2s; white-space: nowrap;
+    .page-header h1 {
+        font-family: var(--font-head);
+        color: var(--accent);
+        font-size: 2rem;
     }
 
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(30,136,229,0.4); }
+    .page-header p {
+        color: var(--muted);
+        margin-top: 6px;
+    }
 
-    /* ===== STAT CARDS ===== */
+    /* ===== STATS ROW ===== */
     .stats-row {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
-        gap: 14px;
-        margin-bottom: 24px;
+        gap: 16px;
+        margin-bottom: 28px;
     }
 
     .stat-card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 18px 20px;
-        box-shadow: 0 2px 12px rgba(30,136,229,0.06);
-        display: flex; align-items: center; gap: 14px;
-        transition: transform 0.2s, box-shadow 0.2s;
-        position: relative; overflow: hidden;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        transition: all 0.2s;
+        cursor: pointer;
     }
 
-    .stat-card::before {
-        content: ''; position: absolute;
-        top: 0; left: 0; width: 4px; height: 100%;
-        border-radius: 14px 0 0 14px;
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(30, 136, 229, 0.15);
+        border-color: var(--accent);
     }
 
-    .stat-card.blue::before   { background: var(--accent); }
-    .stat-card.yellow::before { background: var(--warning); }
-    .stat-card.orange::before { background: var(--orange); }
-    .stat-card.green::before  { background: var(--success); }
-    .stat-card.red::before    { background: var(--danger); }
-
-    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30,136,229,0.12); }
-
-    .stat-icon {
-        width: 46px; height: 46px; border-radius: 10px;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 20px; flex-shrink: 0;
+    .stat-card.active {
+        border-color: var(--accent);
+        background: var(--surface2);
     }
 
-    .stat-icon.blue   { background: rgba(30,136,229,0.12); }
-    .stat-icon.yellow { background: rgba(245,158,11,0.12); }
-    .stat-icon.orange { background: rgba(249,115,22,0.12); }
-    .stat-icon.green  { background: rgba(34,197,94,0.12);  }
-    .stat-icon.red    { background: rgba(239,68,68,0.12);  }
+    .stat-value {
+        font-family: var(--font-head);
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
 
-    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
-    .stat-value { font-family: var(--font-head); font-size: 22px; font-weight: 700; line-height: 1; }
-    .stat-value.blue   { color: var(--accent);  }
-    .stat-value.yellow { color: var(--warning); }
-    .stat-value.orange { color: var(--orange);  }
-    .stat-value.green  { color: var(--success); }
-    .stat-value.red    { color: var(--danger);  }
+    .stat-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+    }
 
-    /* ===== LAYOUT: LEFT PIPELINE + RIGHT DETAIL ===== */
-    .mgmt-layout {
-        display: grid;
-        grid-template-columns: 1fr 360px;
-        gap: 20px;
-        align-items: start;
+    .stat-card:nth-child(1) .stat-value {
+        color: var(--accent);
+    }
+
+    .stat-card:nth-child(2) .stat-value {
+        color: var(--warning);
+    }
+
+    .stat-card:nth-child(3) .stat-value {
+        color: var(--success);
+    }
+
+    .stat-card:nth-child(4) .stat-value {
+        color: var(--accent2);
+    }
+
+    .stat-card:nth-child(5) .stat-value {
+        color: var(--danger);
     }
 
     /* ===== CARD ===== */
@@ -119,713 +119,988 @@
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 14px;
-        box-shadow: 0 2px 12px rgba(30,136,229,0.06);
-        margin-bottom: 20px;
+        box-shadow: 0 2px 12px rgba(30, 136, 229, 0.08);
+        margin-bottom: 24px;
     }
 
     .card-header {
-        padding: 16px 22px;
+        padding: 18px 24px;
         border-bottom: 1px solid var(--border);
         background: var(--surface2);
         border-radius: 14px 14px 0 0;
-        display: flex; justify-content: space-between; align-items: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
-    .card-header h3 { font-family: var(--font-head); color: var(--accent); font-size: 15px; }
-    .card-body { padding: 20px 22px; }
+    .card-header h3 {
+        font-family: var(--font-head);
+        color: var(--accent);
+    }
+
+    .card-body {
+        padding: 24px;
+    }
 
     /* ===== FILTER BAR ===== */
     .filter-bar {
-        display: flex; gap: 10px; margin-bottom: 18px;
-        flex-wrap: wrap; align-items: center;
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
     }
 
-    .search-wrapper { flex: 1; position: relative; min-width: 180px; }
-
-    .search-icon {
-        position: absolute; left: 12px; top: 50%;
-        transform: translateY(-50%); font-size: 14px; color: #bbb;
-    }
-
-    .search-input {
-        width: 100%; padding: 9px 12px 9px 36px;
-        border: 1.5px solid var(--border); border-radius: 9px;
-        font-size: 13px; font-family: var(--font-body);
-        outline: none; background: var(--bg);
-        transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-input:focus {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(30,136,229,0.1);
-        background: white;
-    }
-
-    .filter-select {
+    .filter-bar input,
+    .filter-bar select {
         padding: 9px 14px;
-        border: 1.5px solid var(--border); border-radius: 9px;
-        font-size: 13px; font-family: var(--font-body);
-        outline: none; background: var(--bg); color: var(--text);
-        cursor: pointer; min-width: 130px; transition: border-color 0.2s;
-    }
-
-    .filter-select:focus { border-color: var(--accent); }
-
-    /* ===== PIPELINE TABS ===== */
-    .pipeline-tabs {
-        display: flex; gap: 0; margin-bottom: 18px;
-        background: var(--surface2); border-radius: 10px;
-        padding: 4px; border: 1px solid var(--border);
-        overflow-x: auto;
-    }
-
-    .pip-tab {
-        padding: 8px 16px; border: none;
-        background: transparent; border-radius: 7px;
-        font-size: 13px; font-weight: 500;
-        font-family: var(--font-body); color: var(--muted);
-        cursor: pointer; transition: all 0.2s; white-space: nowrap;
-        display: flex; align-items: center; gap: 6px;
-    }
-
-    .pip-tab .count {
-        background: var(--border); color: var(--muted);
-        padding: 1px 7px; border-radius: 10px; font-size: 11px; font-weight: 700;
-    }
-
-    .pip-tab:hover { background: white; color: var(--accent); }
-
-    .pip-tab.active {
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: var(--font-body);
+        outline: none;
+        transition: border-color 0.2s;
         background: white;
-        color: var(--accent); font-weight: 700;
-        box-shadow: 0 2px 8px rgba(30,136,229,0.15);
     }
 
-    .pip-tab.active .count {
-        background: var(--accent); color: white;
+    .filter-bar input {
+        flex: 1;
+        min-width: 200px;
     }
 
-    .pip-content { display: none; }
-    .pip-content.active { display: block; }
-
-    /* ===== BOOKING ROW ===== */
-    .booking-row {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 16px 18px;
-        margin-bottom: 10px;
-        display: flex; align-items: center; gap: 14px;
-        cursor: pointer; transition: all 0.2s;
-        position: relative;
-    }
-
-    .booking-row:hover {
+    .filter-bar input:focus,
+    .filter-bar select:focus {
         border-color: var(--accent);
-        box-shadow: 0 4px 14px rgba(30,136,229,0.1);
-        transform: translateX(2px);
     }
 
-    .booking-row.selected {
-        border-color: var(--accent);
-        background: var(--surface2);
-        box-shadow: 0 4px 14px rgba(30,136,229,0.15);
+    .reset-btn {
+        padding: 9px 20px;
+        background: #f0f0f0;
+        color: #666;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
     }
 
-    .booking-row-left {
-        flex-shrink: 0;
-        width: 42px; height: 42px;
-        border-radius: 10px;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 18px;
+    .reset-btn:hover {
+        background: #e0e0e0;
     }
 
-    .booking-row-left.pending  { background: rgba(245,158,11,0.12); }
-    .booking-row-left.ongoing  { background: rgba(249,115,22,0.12); }
-    .booking-row-left.completed{ background: rgba(34,197,94,0.12);  }
-    .booking-row-left.cancelled{ background: rgba(239,68,68,0.12);  }
-
-    .booking-row-body { flex: 1; min-width: 0; }
-
-    .booking-id-row {
-        display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+    /* ===== TABLE ===== */
+    .bookings-table {
+        width: 100%;
+        border-collapse: collapse;
     }
 
-    .booking-id {
-        font-family: var(--font-head); font-weight: 700;
-        font-size: 13px; color: var(--accent);
+    .bookings-table th {
+        text-align: left;
+        padding: 14px 12px;
+        background: #f8f9fa;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
     }
 
-    .booking-customer { font-size: 13px; font-weight: 600; color: var(--text); }
-    .booking-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-    .booking-row-right {
-        flex-shrink: 0; text-align: right;
+    .bookings-table td {
+        padding: 14px 12px;
+        font-size: 13px;
+        color: var(--text);
+        border-bottom: 1px solid #f0f0f0;
+        vertical-align: middle;
     }
 
-    .booking-amount {
-        font-family: var(--font-head); font-weight: 700;
-        font-size: 15px; color: var(--accent); margin-bottom: 4px;
+    .bookings-table tr:hover {
+        background: #fafbfc;
+        cursor: pointer;
     }
 
     /* ===== STATUS BADGES ===== */
-    .badge {
-        padding: 3px 10px; border-radius: 20px;
-        font-size: 11px; font-weight: 700; display: inline-block;
+    .status-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        display: inline-block;
+        font-weight: 600;
     }
 
-    .badge-pending   { background: rgba(245,158,11,0.12); color: #d97706; }
-    .badge-ongoing   { background: rgba(249,115,22,0.12); color: #ea580c; }
-    .badge-completed { background: rgba(34,197,94,0.12);  color: #16a34a; }
-    .badge-cancelled { background: rgba(239,68,68,0.12);  color: #dc2626; }
-    .badge-assigned  { background: rgba(139,92,246,0.12); color: #7c3aed; }
-    .badge-paid      { background: rgba(34,197,94,0.12);  color: #16a34a; }
-    .badge-unpaid    { background: rgba(239,68,68,0.12);  color: #dc2626; }
+    .status-pending {
+        background: rgba(245, 166, 35, 0.12);
+        color: #c47d00;
+    }
 
-    /* ===== RIGHT PANEL — BOOKING DETAIL ===== */
-    .detail-panel {
-        background: var(--surface);
+    .status-assigned {
+        background: rgba(30, 136, 229, 0.12);
+        color: var(--accent);
+    }
+
+    .status-progress,
+    .status-in_progress {
+        background: rgba(34, 209, 114, 0.12);
+        color: #15a058;
+    }
+
+    .status-completed {
+        background: rgba(34, 209, 114, 0.12);
+        color: #15a058;
+    }
+
+    .status-cancelled {
+        background: rgba(255, 77, 109, 0.12);
+        color: #cc2244;
+    }
+
+    /* ===== 3-DOT MENU ===== */
+    .menu-container {
+        position: relative;
+    }
+
+    .dot-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 5px 10px;
+        color: var(--muted);
+        transition: all 0.2s;
+        border-radius: 6px;
+    }
+
+    .dot-btn:hover {
+        background: var(--surface2);
+        color: var(--accent);
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: white;
         border: 1px solid var(--border);
-        border-radius: 14px;
-        box-shadow: 0 2px 12px rgba(30,136,229,0.06);
+        border-radius: 10px;
+        min-width: 160px;
+        display: none;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 10px 16px;
+        text-decoration: none;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+
+    .dropdown-menu a:hover {
+        background: var(--surface2);
+        color: var(--accent);
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-overlay.open {
+        display: flex;
+    }
+
+    .modal-container {
+        background: white;
+        border-radius: 16px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 85vh;
+        overflow-y: auto;
+        animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         position: sticky;
-        top: 110px;
+        top: 0;
+        background: white;
+        z-index: 10;
     }
 
-    .detail-header {
-        padding: 18px 22px;
+    .modal-header h3 {
+        margin: 0;
+        color: var(--accent);
+        font-family: var(--font-head);
+    }
+
+    .modal-body {
+        padding: 24px;
+    }
+
+    .modal-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: #666;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .close-modal {
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--muted);
+        transition: all 0.2s;
+    }
+
+    .close-modal:hover {
+        color: var(--danger);
+        transform: rotate(90deg);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: var(--muted);
+    }
+
+    /* Booking Details Modal Specific Styles */
+    .detail-section {
+        margin-bottom: 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .detail-section-header {
+        background: var(--surface2);
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--accent);
         border-bottom: 1px solid var(--border);
-        background: linear-gradient(135deg, var(--surface2), #ffffff);
-        border-radius: 14px 14px 0 0;
-        display: flex; justify-content: space-between; align-items: center;
     }
 
-    .detail-header h3 { font-family: var(--font-head); color: var(--accent); font-size: 15px; }
-
-    .detail-body { padding: 20px 22px; }
-
-    .detail-booking-id {
-        font-family: var(--font-head); font-size: 20px;
-        font-weight: 700; color: var(--text); margin-bottom: 6px;
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
     }
 
-    .detail-status-row {
-        display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
+    .detail-field {
+        padding: 10px 16px;
+        border-bottom: 1px solid #f0f0f0;
+        border-right: 1px solid #f0f0f0;
     }
 
-    .detail-section { margin-bottom: 18px; }
+    .detail-field:nth-child(even) {
+        border-right: none;
+    }
 
-    .detail-section-title {
-        font-size: 11px; font-weight: 700; color: var(--muted);
-        text-transform: uppercase; letter-spacing: 1px;
-        margin-bottom: 10px;
-        padding-bottom: 6px;
+    .detail-field.full-width {
+        grid-column: 1 / -1;
+        border-right: none;
+    }
+
+    .detail-field label {
+        display: block;
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    .detail-field .field-value {
+        font-size: 14px;
+        color: #1a2a3a;
+        font-weight: 500;
+        word-break: break-word;
+    }
+
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
         border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+        border-radius: 10px;
     }
 
-    .detail-row {
-        display: flex; justify-content: space-between;
-        align-items: flex-start; margin-bottom: 8px;
+    .profile-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: white;
+        font-weight: bold;
+    }
+
+    .profile-info h3 {
+        margin: 0 0 5px 0;
+        font-size: 20px;
+        color: var(--text);
+    }
+
+    .profile-info p {
+        margin: 0;
+        color: var(--muted);
         font-size: 13px;
     }
 
-    .detail-label { color: var(--muted); flex-shrink: 0; }
-    .detail-value { font-weight: 600; color: var(--text); text-align: right; }
-
-    /* Partner assign area */
-    .assign-partner {
-        background: var(--surface2);
-        border: 1px dashed var(--border);
-        border-radius: 10px;
-        padding: 14px;
-        margin-bottom: 16px;
+    .status-badge-large {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 8px;
     }
 
-    .assign-partner-title {
-        font-size: 12px; font-weight: 700; color: var(--accent);
-        margin-bottom: 10px;
-    }
-
-    .assign-select {
-        width: 100%; padding: 9px 12px;
-        border: 1.5px solid var(--border); border-radius: 8px;
-        font-size: 13px; font-family: var(--font-body);
-        outline: none; background: white; cursor: pointer;
-        margin-bottom: 8px; transition: border-color 0.2s;
-    }
-
-    .assign-select:focus { border-color: var(--accent); }
-
-    /* Timeline */
-    .timeline { padding: 0; list-style: none; }
-
-    .timeline-item {
-        display: flex; gap: 12px;
-        margin-bottom: 14px; position: relative;
-    }
-
-    .timeline-item:not(:last-child)::before {
-        content: ''; position: absolute;
-        left: 14px; top: 28px;
-        width: 2px; height: calc(100% + 2px);
-        background: var(--border);
-    }
-
-    .timeline-dot {
-        width: 28px; height: 28px; border-radius: 50%;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 12px; flex-shrink: 0; position: relative; z-index: 1;
-    }
-
-    .timeline-dot.green  { background: rgba(34,197,94,0.15); }
-    .timeline-dot.blue   { background: rgba(30,136,229,0.15); }
-    .timeline-dot.yellow { background: rgba(245,158,11,0.15); }
-    .timeline-dot.grey   { background: rgba(136,136,136,0.1); }
-
-    .timeline-text { flex: 1; }
-    .timeline-event { font-size: 13px; font-weight: 600; color: var(--text); }
-    .timeline-time  { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    /* Action buttons in detail panel */
-    .detail-actions {
-        display: grid; grid-template-columns: 1fr 1fr;
-        gap: 8px; margin-top: 18px;
-        padding-top: 18px; border-top: 1px solid var(--border);
-    }
-
-    .btn {
-        padding: 8px 14px; border-radius: 8px;
-        font-size: 12px; font-weight: 600;
-        cursor: pointer; font-family: var(--font-body);
-        border: 1px solid; transition: 0.2s; text-align: center;
-    }
-
-    .btn-assign  { background: rgba(139,92,246,0.1); color: #7c3aed; border-color: rgba(139,92,246,0.3); }
-    .btn-confirm { background: rgba(34,197,94,0.1);  color: #16a34a; border-color: rgba(34,197,94,0.3); }
-    .btn-cancel  { background: rgba(239,68,68,0.1);  color: #dc2626; border-color: rgba(239,68,68,0.3); }
-    .btn-invoice { background: rgba(30,136,229,0.1); color: var(--accent); border-color: rgba(30,136,229,0.3); }
-    .btn-edit    { background: rgba(245,158,11,0.1); color: #d97706;  border-color: rgba(245,158,11,0.3); }
-    .btn-complete{ background: rgba(34,197,94,0.1);  color: #16a34a; border-color: rgba(34,197,94,0.3); }
-
-    .btn-assign:hover  { background: #8b5cf6; color: white; border-color: #8b5cf6; }
-    .btn-confirm:hover { background: #22c55e; color: white; border-color: #22c55e; }
-    .btn-cancel:hover  { background: #ef4444; color: white; border-color: #ef4444; }
-    .btn-invoice:hover { background: var(--accent); color: white; border-color: var(--accent); }
-    .btn-edit:hover    { background: #f59e0b; color: white; border-color: #f59e0b; }
-    .btn-complete:hover{ background: #22c55e; color: white; border-color: #22c55e; }
-
-    .btn-full {
-        grid-column: 1 / -1; padding: 10px;
+    /* Add Button */
+    .add-btn {
         background: linear-gradient(135deg, var(--accent), var(--accent2));
-        color: white; border: none; border-radius: 8px;
-        font-size: 13px; font-weight: 700;
-        font-family: var(--font-body); cursor: pointer; transition: 0.2s;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
     }
 
-    .btn-full:hover { opacity: 0.9; }
-
-    /* ===== EMPTY STATE ===== */
-    .empty-state {
-        text-align: center; padding: 40px 20px; color: var(--muted);
+    .add-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
     }
 
-    .empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; }
-    .empty-state h3 { font-family: var(--font-head); font-size: 16px; margin-bottom: 4px; color: var(--text); }
-    .empty-state p  { font-size: 13px; }
+    /* Refresh Button */
+    .refresh-btn {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 12px;
+        transition: all 0.2s;
+    }
 
-    /* ===== TOAST ===== */
+    .refresh-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+    }
+
+    /* Toast */
     .toast {
-        position: fixed; bottom: 30px; right: 30px;
-        background: var(--success); color: white;
-        padding: 14px 24px; border-radius: 10px;
-        font-size: 14px; font-weight: 600;
-        box-shadow: 0 6px 20px rgba(34,197,94,0.4);
-        display: none; z-index: 9999; font-family: var(--font-body);
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--success);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        display: none;
+        z-index: 9999;
+        animation: slideInRight 0.3s ease;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* Form Group */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 5px;
+    }
+
+    .form-group select,
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 13px;
+        background: var(--surface);
+        color: var(--text);
+    }
+
+    .form-group select:focus,
+    .form-group input:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+
+    .booking-detail-row {
+        display: flex;
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .detail-label {
+        width: 120px;
+        font-weight: 600;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .detail-value {
+        flex: 1;
+        color: var(--text);
+        font-size: 13px;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 40px;
+        color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .bookings-table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        .card-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .filter-bar {
+            flex-direction: column;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-field {
+            border-right: none;
+        }
+
+        .profile-header {
+            flex-direction: column;
+            text-align: center;
+        }
     }
 </style>
 
 <!-- Page Header -->
 <div class="page-header">
-    <div>
-        <h1>📋 Booking Management</h1>
-        <p>Assign, track and manage all service bookings</p>
-    </div>
-    <div class="header-actions">
-        <button class="btn-primary" style="background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 12px rgba(34,197,94,0.3);">
-            📤 Export
-        </button>
-        <button class="btn-primary">+ New Booking</button>
-    </div>
+    <h1>📋 Booking Management</h1>
+    <p>Manage and track all service bookings</p>
 </div>
 
-<!-- Stat Cards -->
+<!-- Stats Cards -->
 <div class="stats-row">
-    <div class="stat-card blue">
-        <div class="stat-icon blue">📋</div>
-        <div>
-            <div class="stat-label">Total</div>
-            <div class="stat-value blue">{{ total|default:"86" }}</div>
-        </div>
+    <div class="stat-card" onclick="filterByStatus('all')">
+        <div class="stat-value">{{ total_count|default:"0" }}</div>
+        <div class="stat-label">Total</div>
     </div>
-    <div class="stat-card yellow">
-        <div class="stat-icon yellow">⏳</div>
-        <div>
-            <div class="stat-label">Pending</div>
-            <div class="stat-value yellow">{{ pending|default:"18" }}</div>
-        </div>
+    <div class="stat-card" onclick="filterByStatus('pending')">
+        <div class="stat-value">{{ pending_count|default:"0" }}</div>
+        <div class="stat-label">Pending</div>
     </div>
-    <div class="stat-card orange">
-        <div class="stat-icon orange">🔄</div>
-        <div>
-            <div class="stat-label">Ongoing</div>
-            <div class="stat-value orange">{{ ongoing|default:"24" }}</div>
-        </div>
+    <div class="stat-card" onclick="filterByStatus('assigned')">
+        <div class="stat-value">{{ assigned_count|default:"0" }}</div>
+        <div class="stat-label">Assigned</div>
     </div>
-    <div class="stat-card green">
-        <div class="stat-icon green">✅</div>
-        <div>
-            <div class="stat-label">Completed</div>
-            <div class="stat-value green">{{ completed|default:"38" }}</div>
-        </div>
+    <div class="stat-card" onclick="filterByStatus('progress')">
+        <div class="stat-value">{{ progress_count|default:"0" }}</div>
+        <div class="stat-label">In Progress</div>
     </div>
-    <div class="stat-card red">
-        <div class="stat-icon red">❌</div>
-        <div>
-            <div class="stat-label">Cancelled</div>
-            <div class="stat-value red">{{ cancelled|default:"6" }}</div>
+    <div class="stat-card" onclick="filterByStatus('completed')">
+        <div class="stat-value">{{ completed_count|default:"0" }}</div>
+        <div class="stat-label">Completed</div>
+    </div>
+</div>
+
+<!-- Bookings Table Card -->
+<div class="card">
+    <div class="card-header">
+        <h3>All Bookings</h3>
+        <button class="refresh-btn" onclick="loadBookings()">🔄 Refresh</button>
+    </div>
+    <div class="card-body">
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Search by ID, customer name or phone..."
+                onkeyup="filterTable()">
+            <select id="serviceFilter" onchange="filterTable()">
+                <option value="all">All Services</option>
+                {% for service in services %}
+                <option value="{{ service }}">{{ service }}</option>
+                {% endfor %}
+            </select>
+            <select id="statusFilter" onchange="filterTable()">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="assigned">Assigned</option>
+                <option value="progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+            <button class="reset-btn" onclick="resetFilters()">Reset</button>
+        </div>
+
+        <table class="bookings-table" id="bookingsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Date & Time</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Partner</th>
+                    <th style="width: 50px;"></th>
+                </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+                {% for booking in bookings %}
+                <tr data-status="{{ booking.status }}" data-id="{{ booking.id }}"
+                    data-customer="{{ booking.customer_name }}" data-phone="{{ booking.customer_phone }}"
+                    data-email="{{ booking.customer_email }}" data-service="{{ booking.service_name }}"
+                    data-subservice="{{ booking.plan_name }}" data-date="{{ booking.preferred_date }}"
+                    data-time="{{ booking.preferred_time }}" data-address="{{ booking.customer_address }}"
+                    data-amount="{{ booking.total_amount }}" data-partner="{{ booking.assigned_partner_name }}">
+
+                    <td style="font-weight: 600; color: var(--accent);">#{{ booking.id }}</td>
+                    <td>
+                        <strong>{{ booking.customer_name }}</strong><br>
+                        <small style="color: #888;">{{ booking.customer_phone }}</small>
+                    </td>
+                    <td>{{ booking.service_name }}<br><small>{{ booking.plan_name }}</small></td>
+                    <td>{{ booking.preferred_date }}<br><small>{{ booking.preferred_time }}</small></td>
+                    <td>₹{{ booking.total_amount }}</td>
+                    <td>
+                        <span class="status-badge status-{{ booking.status }}">
+                            {% if booking.status == 'pending' %}⏳ Pending
+                            {% elif booking.status == 'assigned' %}🎯 Assigned
+                            {% elif booking.status == 'progress' %}🔄 In Progress
+                            {% elif booking.status == 'completed' %}✅ Completed
+                            {% elif booking.status == 'cancelled' %}❌ Cancelled
+                            {% else %}{{ booking.status|title }}{% endif %}
+                        </span>
+                    </td>
+                    <td>{{ booking.assigned_partner_name|default:"—" }}</td>
+                    <td class="menu-container">
+                        <button class="dot-btn" onclick="toggleMenu(event, {{ booking.id }})">⋮</button>
+                        <div class="dropdown-menu" id="menu-{{ booking.id }}">
+                            <a onclick="viewDetails({{ booking.id }})">👁️ View Details</a>
+                            <a onclick="openAssignModal({{ booking.id }}, '{{ booking.service_name }}')">👥 Assign
+                                Partner</a>
+                            <a onclick="updateStatus({{ booking.id }}, 'progress')">🔄 Mark In Progress</a>
+                            <a onclick="updateStatus({{ booking.id }}, 'completed')">✅ Mark Completed</a>
+                            <a onclick="cancelBooking({{ booking.id }})">❌ Cancel Booking</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-state">No bookings found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- View Details Modal -->
+<div id="viewDetailsModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="fas fa-calendar-alt"></i> Booking Details</h3>
+            <span class="close-modal" onclick="closeModal('viewDetailsModal')">&times;</span>
+        </div>
+        <div class="modal-body" id="viewDetailsBody">
+            <!-- Dynamic content loaded by JavaScript -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('viewDetailsModal')">Close</button>
+            <button class="btn-primary" id="modalAssignBtn">✏️ Assign Partner</button>
         </div>
     </div>
 </div>
 
-<!-- Main Layout -->
-<div class="mgmt-layout">
-
-    <!-- LEFT — Booking List -->
-    <div>
-        <div class="card">
-            <div class="card-header">
-                <h3>📋 Booking Pipeline</h3>
+<!-- Assign to Partner Modal -->
+<div id="assignModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="fas fa-user-plus"></i> Assign to Partner</h3>
+            <span class="close-modal" onclick="closeModal('assignModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p><strong>Booking ID:</strong> <span id="assignBookingId"></span></p>
+            <p><strong>Service:</strong> <span id="assignService"></span></p>
+            <div class="form-group">
+                <label>Select Partner:</label>
+                <select id="partnerSelect" class="partner-select"></select>
             </div>
-            <div class="card-body">
-
-                <!-- Filter Bar -->
-                <div class="filter-bar">
-                    <div class="search-wrapper">
-                        <span class="search-icon">🔍</span>
-                        <input type="text" class="search-input" placeholder="Search booking, customer...">
-                    </div>
-                    <select class="filter-select">
-                        <option>All Services</option>
-                        <option>Electrician</option>
-                        <option>Plumber</option>
-                        <option>Carpenter</option>
-                        <option>Cleaning</option>
-                        <option>Driver</option>
-                        <option>Security Guard</option>
-                    </select>
-                    <select class="filter-select">
-                        <option>All Dates</option>
-                        <option>Today</option>
-                        <option>This Week</option>
-                        <option>This Month</option>
-                    </select>
-                </div>
-
-                <!-- Pipeline Tabs -->
-                <div class="pipeline-tabs">
-                    <button class="pip-tab active" onclick="switchPip('pending', event)">
-                        ⏳ Pending <span class="count">18</span>
-                    </button>
-                    <button class="pip-tab" onclick="switchPip('assigned', event)">
-                        🎯 Assigned <span class="count">12</span>
-                    </button>
-                    <button class="pip-tab" onclick="switchPip('ongoing', event)">
-                        🔄 Ongoing <span class="count">24</span>
-                    </button>
-                    <button class="pip-tab" onclick="switchPip('completed', event)">
-                        ✅ Completed <span class="count">38</span>
-                    </button>
-                    <button class="pip-tab" onclick="switchPip('cancelled', event)">
-                        ❌ Cancelled <span class="count">6</span>
-                    </button>
-                </div>
-
-                <!-- PENDING -->
-                <div class="pip-content active" id="pip-pending">
-                    <div class="booking-row selected" onclick="selectBooking(this)">
-                        <div class="booking-row-left pending">⏳</div>
-                        <div class="booking-row-body">
-                            <div class="booking-id-row">
-                                <span class="booking-id">#BK-1024</span>
-                                <span class="badge badge-pending">Pending</span>
-                            </div>
-                            <div class="booking-customer">Priya Sharma</div>
-                            <div class="booking-meta">🔧 Electrician • 📍 Andheri West • 🕐 Today 2:00 PM</div>
-                        </div>
-                        <div class="booking-row-right">
-                            <div class="booking-amount">₹500</div>
-                            <span class="badge badge-unpaid">Unpaid</span>
-                        </div>
-                    </div>
-
-                    <div class="booking-row" onclick="selectBooking(this)">
-                        <div class="booking-row-left pending">⏳</div>
-                        <div class="booking-row-body">
-                            <div class="booking-id-row">
-                                <span class="booking-id">#BK-1025</span>
-                                <span class="badge badge-pending">Pending</span>
-                            </div>
-                            <div class="booking-customer">Infosys Ltd</div>
-                            <div class="booking-meta">💂 Security Guard • 📍 BKC, Mumbai • 🕐 Tomorrow 9:00 AM</div>
-                        </div>
-                        <div class="booking-row-right">
-                            <div class="booking-amount">₹25,000</div>
-                            <span class="badge badge-unpaid">Unpaid</span>
-                        </div>
-                    </div>
-
-                    <div class="booking-row" onclick="selectBooking(this)">
-                        <div class="booking-row-left pending">⏳</div>
-                        <div class="booking-row-body">
-                            <div class="booking-id-row">
-                                <span class="booking-id">#BK-1026</span>
-                                <span class="badge badge-pending">Pending</span>
-                            </div>
-                            <div class="booking-customer">Rahul Mehta</div>
-                            <div class="booking-meta">🪚 Carpenter • 📍 Powai • 🕐 15 Mar 11:00 AM</div>
-                        </div>
-                        <div class="booking-row-right">
-                            <div class="booking-amount">₹1,200</div>
-                            <span class="badge badge-paid">Paid</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ASSIGNED -->
-                <div class="pip-content" id="pip-assigned">
-                    <div class="booking-row" onclick="selectBooking(this)">
-                        <div class="booking-row-left ongoing">🎯</div>
-                        <div class="booking-row-body">
-                            <div class="booking-id-row">
-                                <span class="booking-id">#BK-1020</span>
-                                <span class="badge badge-assigned">Assigned</span>
-                            </div>
-                            <div class="booking-customer">Wipro Bangalore</div>
-                            <div class="booking-meta">🧹 Cleaning Staff • 📍 Whitefield • 🕐 Today 8:00 AM</div>
-                        </div>
-                        <div class="booking-row-right">
-                            <div class="booking-amount">₹12,000</div>
-                            <span class="badge badge-paid">Paid</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ONGOING -->
-                <div class="pip-content" id="pip-ongoing">
-                    <div class="booking-row" onclick="selectBooking(this)">
-                        <div class="booking-row-left ongoing">🔄</div>
-                        <div class="booking-row-body">
-                            <div class="booking-id-row">
-                                <span class="booking-id">#BK-1018</span>
-                                <span class="badge badge-ongoing">Ongoing</span>
-                            </div>
-                            <div class="booking-customer">TCS Mumbai</div>
-                            <div class="booking-meta">🚗 Driver • 📍 Nariman Point • 🕐 Since 9:00 AM</div>
-                        </div>
-                        <div class="booking-row-right">
-                            <div class="booking-amount">₹18,000</div>
-                            <span class="badge badge-paid">Paid</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- COMPLETED -->
-                <div class="pip-content" id="pip-completed">
-                    <div class="booking-row" onclick="selectBooking(this)">
-                        <div class="booking-row-left completed">✅</div>
-                        <div class="booking-row-body">
-                            <div class="booking-id-row">
-                                <span class="booking-id">#BK-1010</span>
-                                <span class="badge badge-completed">Completed</span>
-                            </div>
-                            <div class="booking-customer">Anjali Nair</div>
-                            <div class="booking-meta">⚡ Electrician • 📍 Bandra • 🕐 12 Mar 2025 ⭐ 4.8</div>
-                        </div>
-                        <div class="booking-row-right">
-                            <div class="booking-amount">₹500</div>
-                            <span class="badge badge-paid">Paid</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CANCELLED -->
-                <div class="pip-content" id="pip-cancelled">
-                    <div class="booking-row" onclick="selectBooking(this)">
-                        <div class="booking-row-left cancelled">❌</div>
-                        <div class="booking-row-body">
-                            <div class="booking-id-row">
-                                <span class="booking-id">#BK-1008</span>
-                                <span class="badge badge-cancelled">Cancelled</span>
-                            </div>
-                            <div class="booking-customer">Suresh Patel</div>
-                            <div class="booking-meta">🔧 Plumber • 📍 Thane • Reason: No partner available</div>
-                        </div>
-                        <div class="booking-row-right">
-                            <div class="booking-amount">₹300</div>
-                            <span class="badge badge-unpaid">Refunded</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('assignModal')">Cancel</button>
+            <button class="btn-primary" onclick="confirmAssign()">Assign</button>
         </div>
     </div>
-
-    <!-- RIGHT — Booking Detail Panel -->
-    <div class="detail-panel">
-        <div class="detail-header">
-            <h3>📄 Booking Detail</h3>
-            <span class="badge badge-pending">Pending</span>
-        </div>
-        <div class="detail-body">
-
-            <div class="detail-booking-id">#BK-1024</div>
-            <div class="detail-status-row">
-                <span class="badge badge-pending">⏳ Pending</span>
-                <span class="badge badge-unpaid">💳 Unpaid</span>
-            </div>
-
-            <!-- Customer Info -->
-            <div class="detail-section">
-                <div class="detail-section-title">👤 Customer</div>
-                <div class="detail-row">
-                    <span class="detail-label">Name</span>
-                    <span class="detail-value">Priya Sharma</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Phone</span>
-                    <span class="detail-value">9845612345</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Address</span>
-                    <span class="detail-value">Andheri West, Mumbai</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Type</span>
-                    <span class="detail-value"><span class="badge badge-assigned" style="background:rgba(30,136,229,0.1);color:#1565c0;">B2C</span></span>
-                </div>
-            </div>
-
-            <!-- Service Info -->
-            <div class="detail-section">
-                <div class="detail-section-title">🛠️ Service</div>
-                <div class="detail-row">
-                    <span class="detail-label">Service</span>
-                    <span class="detail-value">Electrician</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Plan</span>
-                    <span class="detail-value">Hourly — ₹300/hr</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Duration</span>
-                    <span class="detail-value">2 Hours (Min)</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Date</span>
-                    <span class="detail-value">Today, 2:00 PM</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Amount</span>
-                    <span class="detail-value" style="color:var(--accent);font-size:15px;">₹500</span>
-                </div>
-            </div>
-
-            <!-- Assign Partner -->
-            <div class="assign-partner">
-                <div class="assign-partner-title">🎯 Assign Service Partner</div>
-                <select class="assign-select">
-                    <option>-- Select Partner --</option>
-                    <option>Ramesh Kumar (Electrician) — 1.2 km</option>
-                    <option>Suresh Patel (Electrician) — 2.8 km</option>
-                    <option>Amit Sharma (Electrician) — 4.1 km</option>
-                </select>
-                <button class="btn-full" onclick="showToast('Partner assigned! ✅')">
-                    🎯 Assign Now
-                </button>
-            </div>
-
-            <!-- Timeline -->
-            <div class="detail-section">
-                <div class="detail-section-title">📌 Timeline</div>
-                <ul class="timeline">
-                    <li class="timeline-item">
-                        <div class="timeline-dot green">✅</div>
-                        <div class="timeline-text">
-                            <div class="timeline-event">Booking Created</div>
-                            <div class="timeline-time">Today, 12:30 PM</div>
-                        </div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="timeline-dot yellow">⏳</div>
-                        <div class="timeline-text">
-                            <div class="timeline-event">Awaiting Assignment</div>
-                            <div class="timeline-time">Pending...</div>
-                        </div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="timeline-dot grey">🔄</div>
-                        <div class="timeline-text">
-                            <div class="timeline-event" style="color:var(--muted);">Service In Progress</div>
-                            <div class="timeline-time">—</div>
-                        </div>
-                    </li>
-                    <li class="timeline-item">
-                        <div class="timeline-dot grey">✅</div>
-                        <div class="timeline-text">
-                            <div class="timeline-event" style="color:var(--muted);">Completed</div>
-                            <div class="timeline-time">—</div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="detail-actions">
-                <button class="btn btn-confirm" onclick="showToast('Booking confirmed! ✅')">✅ Confirm</button>
-                <button class="btn btn-edit">✏️ Edit</button>
-                <button class="btn btn-invoice">🧾 Invoice</button>
-                <button class="btn btn-cancel" onclick="showToast('Booking cancelled ❌')">❌ Cancel</button>
-                <button class="btn-full" onclick="showToast('Status updated! ✅')">🔄 Mark as Ongoing</button>
-            </div>
-
-        </div>
-    </div>
-
 </div>
 
-<!-- Toast -->
-<div class="toast" id="toast"></div>
+<div id="toast" class="toast"></div>
 
 <script>
-    function switchPip(tab, event) {
-        document.querySelectorAll('.pip-content').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.pip-tab').forEach(b => b.classList.remove('active'));
-        document.getElementById('pip-' + tab).classList.add('active');
-        event.target.closest('.pip-tab').classList.add('active');
+    let currentViewBookingId = null;
+    let currentAssignBookingId = null;
+
+    // ==================== FILTER FUNCTIONS ====================
+    function filterTable() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const serviceFilter = document.getElementById('serviceFilter').value;
+        const statusFilter = document.getElementById('statusFilter').value;
+        const rows = document.querySelectorAll('#bookingsTableBody tr');
+
+        rows.forEach(row => {
+            if (row.cells.length === 1) return;
+            const text = row.innerText.toLowerCase();
+            const service = row.cells[2]?.innerText.toLowerCase() || '';
+            const status = row.dataset.status || '';
+            const matchesSearch = text.includes(searchTerm);
+            const matchesService = serviceFilter === 'all' || service.includes(serviceFilter.toLowerCase());
+            const matchesStatus = statusFilter === 'all' || status === statusFilter;
+            row.style.display = (matchesSearch && matchesService && matchesStatus) ? '' : 'none';
+        });
     }
 
-    function selectBooking(el) {
-        document.querySelectorAll('.booking-row').forEach(r => r.classList.remove('selected'));
-        el.classList.add('selected');
+    function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('serviceFilter').value = 'all';
+        document.getElementById('statusFilter').value = 'all';
+        filterTable();
     }
 
-    function showToast(msg) {
+    function filterByStatus(status) {
+        document.getElementById('statusFilter').value = status;
+        filterTable();
+    }
+
+    // ==================== 3-DOT MENU ====================
+    function toggleMenu(event, bookingId) {
+        event.stopPropagation();
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            if (menu.id !== `menu-${bookingId}`) menu.classList.remove('show');
+        });
+        const menu = document.getElementById(`menu-${bookingId}`);
+        if (menu) menu.classList.toggle('show');
+    }
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+    });
+
+
+    // ==================== VIEW DETAILS ====================
+    function viewDetails(bookingId) {
+        currentViewBookingId = bookingId;
+        const row = document.querySelector(`tr[data-id="${bookingId}"]`);
+        if (!row) {
+            showToast('Error loading booking details', 'error');
+            return;
+        }
+
+        // Get data from row cells
+        const customerName = row.cells[1]?.querySelector('strong')?.innerText || row.cells[1]?.innerText.split('\n')[0] || 'N/A';
+        const customerPhone = row.cells[1]?.querySelector('small')?.innerText || 'N/A';
+        const serviceName = row.cells[2]?.innerText.split('\n')[0] || 'N/A';
+        const subService = row.cells[2]?.querySelector('small')?.innerText || '';
+        const dateTime = row.cells[3]?.innerText || 'N/A';
+        const date = dateTime.split('\n')[0] || 'N/A';
+        const time = row.cells[3]?.querySelector('small')?.innerText || 'N/A';
+        const amount = row.cells[4]?.innerText.replace('₹', '') || '0';
+
+        // FIX: Get status properly - extract from status badge without emoji
+        const statusBadge = row.cells[5]?.querySelector('.status-badge');
+        let status = 'pending';
+        if (statusBadge) {
+            const statusText = statusBadge.innerText.trim().toLowerCase();
+            if (statusText.includes('pending')) status = 'pending';
+            else if (statusText.includes('assigned')) status = 'assigned';
+            else if (statusText.includes('progress') || statusText.includes('in progress')) status = 'progress';
+            else if (statusText.includes('completed')) status = 'completed';
+            else if (statusText.includes('cancelled')) status = 'cancelled';
+        }
+
+        const partner = row.cells[6]?.innerText || 'Not assigned';
+        const email = row.dataset.email || '—';
+        const address = row.dataset.address || 'Not provided';
+
+        const modalBody = document.getElementById('viewDetailsBody');
+
+        modalBody.innerHTML = `
+        <div class="profile-header">
+            <div class="profile-avatar">${getInitials(customerName)}</div>
+            <div class="profile-info">
+                <h3>${escapeHtml(customerName)}</h3>
+                <p>${escapeHtml(customerPhone)} | ${escapeHtml(email)}</p>
+                <span class="status-badge status-${status} status-badge-large">${getStatusDisplay(status)}</span>
+            </div>
+        </div>
+        
+        <div class="detail-section">
+            <div class="detail-section-header">📋 Booking Information</div>
+            <div class="detail-grid">
+                <div class="detail-field"><label>Booking ID</label><div class="field-value">#${bookingId}</div></div>
+                <div class="detail-field"><label>Service</label><div class="field-value">${escapeHtml(serviceName)}</div></div>
+                <div class="detail-field"><label>Sub Service</label><div class="field-value">${escapeHtml(subService) || '—'}</div></div>
+                <div class="detail-field"><label>Booking Date</label><div class="field-value">${escapeHtml(date)}</div></div>
+                <div class="detail-field"><label>Booking Time</label><div class="field-value">${escapeHtml(time)}</div></div>
+                <div class="detail-field"><label>Total Amount</label><div class="field-value">₹${amount}</div></div>
+            </div>
+        </div>
+        
+        <div class="detail-section">
+            <div class="detail-section-header">📍 Location</div>
+            <div class="detail-grid">
+                <div class="detail-field full-width"><label>Address</label><div class="field-value">${escapeHtml(address)}</div></div>
+            </div>
+        </div>
+        
+        <div class="detail-section">
+            <div class="detail-section-header">👤 Assigned Partner</div>
+            <div class="detail-grid">
+                <div class="detail-field full-width"><label>Partner Name</label><div class="field-value">${escapeHtml(partner)}</div></div>
+            </div>
+        </div>
+    `;
+
+        document.getElementById('viewDetailsModal').classList.add('open');
+    }
+    // ==================== ASSIGN PARTNER ====================
+    function openAssignModal(bookingId, service) {
+        currentAssignBookingId = bookingId;
+        document.getElementById('assignBookingId').innerText = `#${bookingId}`;
+        document.getElementById('assignService').innerText = service;
+
+        // You can either show a prompt or create a simple select with predefined partners
+        const partnerName = prompt('Enter partner name to assign:', '');
+        if (partnerName && partnerName.trim()) {
+            assignPartner(bookingId, partnerName);
+        } else {
+            showToast('Partner name is required', 'error');
+        }
+    }
+
+    function assignPartner(bookingId, partnerName) {
+        fetch(`/booking/${bookingId}/assign-partner/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCsrfToken()
+            },
+            body: JSON.stringify({ partner_name: partnerName })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showToast(`Partner "${partnerName}" assigned successfully!`, 'success');
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    showToast(data.message || 'Error assigning partner', 'error');
+                }
+            })
+            .catch(error => {
+                showToast('Network error. Please try again.', 'error');
+                console.error('Error:', error);
+            });
+    }
+
+    // ==================== UPDATE STATUS ====================
+    function updateStatus(bookingId, newStatus) {
+        if (!confirm(`Change booking #${bookingId} status to "${newStatus}"?`)) {
+            return;
+        }
+
+        fetch(`/booking/${bookingId}/update-status/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCsrfToken()
+            },
+            body: JSON.stringify({ status: newStatus })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showToast(`Booking #${bookingId} updated to ${newStatus}`, 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    showToast(data.message || 'Error updating status', 'error');
+                }
+            })
+            .catch(error => {
+                showToast('Network error. Please try again.', 'error');
+                console.error('Error:', error);
+            });
+    }
+
+    function cancelBooking(bookingId) {
+        if (confirm('Are you sure you want to cancel this booking?')) {
+            updateStatus(bookingId, 'cancelled');
+        }
+    }
+    // ==================== LOAD BOOKINGS ====================
+    function loadBookings() {
+        location.reload();
+    }
+
+    // ==================== UTILITY FUNCTIONS ====================
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('open');
+    }
+
+    function getCsrfToken() {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, 10) === 'csrftoken=') {
+                    cookieValue = decodeURIComponent(cookie.substring(10));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function getInitials(name) {
+        if (!name) return '?';
+        return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    function getStatusDisplay(status) {
+        switch (status) {
+            case 'pending': return '⏳ Pending';
+            case 'assigned': return '🎯 Assigned';
+            case 'progress': return '🔄 In Progress';
+            case 'completed': return '✅ Completed';
+            case 'cancelled': return '❌ Cancelled';
+            default: return status;
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function showToast(message, type = 'success') {
         const toast = document.getElementById('toast');
-        toast.textContent = msg;
+        toast.textContent = message;
+        toast.style.backgroundColor = type === 'error' ? 'var(--danger)' : 'var(--success)';
         toast.style.display = 'block';
         setTimeout(() => toast.style.display = 'none', 3000);
     }
+
+    // Close modal when clicking outside
+    window.onclick = function (event) {
+        const modals = ['viewDetailsModal', 'assignModal'];
+        modals.forEach(id => {
+            const modal = document.getElementById(id);
+            if (event.target === modal) closeModal(id);
+        });
+    }
+
+    // Modal assign button
+    document.getElementById('modalAssignBtn').onclick = () => {
+        closeModal('viewDetailsModal');
+        if (currentViewBookingId) {
+            const service = document.querySelector(`tr[data-id="${currentViewBookingId}"]`)?.dataset.service;
+            openAssignModal(currentViewBookingId, service);
+        }
+    };
 </script>
 
 {% endblock %}

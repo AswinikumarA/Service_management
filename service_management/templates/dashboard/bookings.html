@@ -1,9 +1,13 @@
-
 {% extends 'layout/base.html' %}
 {% block title %}Bookings | ServiceMS{% endblock %}
 {% block content %}
+
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
     :root {
         --bg: #f4f6f8;
@@ -58,7 +62,7 @@
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 20px 24px;
-        box-shadow: 0 2px 12px rgba(30,136,229,0.06);
+        box-shadow: 0 2px 12px rgba(30, 136, 229, 0.06);
         display: flex;
         align-items: center;
         gap: 16px;
@@ -67,7 +71,7 @@
 
     .stat-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(30,136,229,0.12);
+        box-shadow: 0 6px 20px rgba(30, 136, 229, 0.12);
     }
 
     .stat-icon {
@@ -81,10 +85,21 @@
         flex-shrink: 0;
     }
 
-    .stat-icon.blue   { background: rgba(30,136,229,0.12); }
-    .stat-icon.green  { background: rgba(34,197,94,0.12);  }
-    .stat-icon.yellow { background: rgba(245,158,11,0.12); }
-    .stat-icon.red    { background: rgba(239,68,68,0.12);  }
+    .stat-icon.blue {
+        background: rgba(30, 136, 229, 0.12);
+    }
+
+    .stat-icon.green {
+        background: rgba(34, 197, 94, 0.12);
+    }
+
+    .stat-icon.yellow {
+        background: rgba(245, 158, 11, 0.12);
+    }
+
+    .stat-icon.red {
+        background: rgba(239, 68, 68, 0.12);
+    }
 
     .stat-label {
         font-size: 12px;
@@ -101,10 +116,21 @@
         line-height: 1;
     }
 
-    .stat-value.blue   { color: var(--accent); }
-    .stat-value.green  { color: var(--success); }
-    .stat-value.yellow { color: var(--warning); }
-    .stat-value.red    { color: var(--danger);  }
+    .stat-value.blue {
+        color: var(--accent);
+    }
+
+    .stat-value.green {
+        color: var(--success);
+    }
+
+    .stat-value.yellow {
+        color: var(--warning);
+    }
+
+    .stat-value.red {
+        color: var(--danger);
+    }
 
     /* ===== TABS ===== */
     .tab-wrapper {
@@ -116,7 +142,7 @@
         border-radius: 12px;
         padding: 6px;
         width: fit-content;
-        box-shadow: 0 2px 8px rgba(30,136,229,0.08);
+        box-shadow: 0 2px 8px rgba(30, 136, 229, 0.08);
     }
 
     .tab-btn {
@@ -142,19 +168,23 @@
         background: linear-gradient(135deg, var(--accent), var(--accent2));
         color: white;
         font-weight: 600;
-        box-shadow: 0 4px 12px rgba(30,136,229,0.3);
+        box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
     }
 
-    /* ===== TAB CONTENT ===== */
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
 
     /* ===== CARD ===== */
     .card {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 14px;
-        box-shadow: 0 2px 12px rgba(30,136,229,0.06);
+        box-shadow: 0 2px 12px rgba(30, 136, 229, 0.06);
     }
 
     .card-header {
@@ -173,7 +203,9 @@
         font-size: 16px;
     }
 
-    .card-body { padding: 20px 24px; }
+    .card-body {
+        padding: 20px 24px;
+    }
 
     /* ===== SEARCH + FILTER ===== */
     .filter-bar {
@@ -213,7 +245,7 @@
 
     .search-input:focus {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(30,136,229,0.1);
+        box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
         background: white;
     }
 
@@ -227,14 +259,13 @@
         background: var(--bg);
         color: var(--text);
         cursor: pointer;
-        transition: border-color 0.2s;
         min-width: 150px;
     }
 
-    .filter-select:focus { border-color: var(--accent); }
-
     /* ===== TABLE ===== */
-    .table-wrapper { overflow-x: auto; }
+    .table-wrapper {
+        overflow-x: auto;
+    }
 
     table {
         width: 100%;
@@ -242,7 +273,9 @@
         font-size: 14px;
     }
 
-    thead { background: var(--surface2); }
+    thead {
+        background: var(--surface2);
+    }
 
     thead th {
         padding: 12px 16px;
@@ -260,7 +293,9 @@
         transition: background 0.15s;
     }
 
-    tbody tr:hover { background: var(--surface2); }
+    tbody tr:hover {
+        background: var(--surface2);
+    }
 
     tbody td {
         padding: 14px 16px;
@@ -268,14 +303,12 @@
         vertical-align: middle;
     }
 
-    /* ===== BOOKING ID ===== */
     .booking-id {
         font-weight: 700;
         color: var(--accent);
         font-size: 13px;
     }
 
-    /* ===== CUSTOMER CELL ===== */
     .customer-cell {
         display: flex;
         align-items: center;
@@ -296,8 +329,15 @@
         flex-shrink: 0;
     }
 
-    .name-text  { font-weight: 600; font-size: 14px; }
-    .email-text { font-size: 12px; color: var(--muted); }
+    .name-text {
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .email-text {
+        font-size: 12px;
+        color: var(--muted);
+    }
 
     /* ===== STATUS BADGE ===== */
     .badge {
@@ -308,33 +348,319 @@
         display: inline-block;
     }
 
-    .badge-pending   { background: rgba(245,158,11,0.12); color: #d97706; }
-    .badge-ongoing   { background: rgba(59,130,246,0.12); color: #2563eb; }
-    .badge-completed { background: rgba(34,197,94,0.12);  color: #16a34a; }
-    .badge-cancelled { background: rgba(239,68,68,0.12);  color: #dc2626; }
-
-    /* ===== ACTION BUTTONS ===== */
-    .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    .btn {
-        padding: 5px 12px;
-        border-radius: 6px;
-        font-size: 12px;
-        cursor: pointer;
-        font-family: var(--font-body);
-        border: 1px solid;
-        transition: 0.2s;
+    .badge-pending {
+        background: rgba(245, 158, 11, 0.12);
+        color: #d97706;
     }
 
-    .btn-view     { background: var(--surface2); color: var(--accent);  border-color: var(--border); }
-    .btn-assign   { background: rgba(59,130,246,0.1); color: #2563eb;   border-color: rgba(59,130,246,0.3); }
-    .btn-complete { background: rgba(34,197,94,0.1);  color: #16a34a;   border-color: rgba(34,197,94,0.3); }
-    .btn-cancel   { background: rgba(239,68,68,0.1);  color: #dc2626;   border-color: rgba(239,68,68,0.3); }
+    .badge-ongoing {
+        background: rgba(59, 130, 246, 0.12);
+        color: #2563eb;
+    }
 
-    .btn-view:hover     { background: var(--accent); color: white; border-color: var(--accent); }
-    .btn-assign:hover   { background: #3b82f6; color: white; border-color: #3b82f6; }
-    .btn-complete:hover { background: #22c55e; color: white; border-color: #22c55e; }
-    .btn-cancel:hover   { background: #ef4444; color: white; border-color: #ef4444; }
+    .badge-assigned {
+        background: rgba(59, 130, 246, 0.12);
+        color: #2563eb;
+    }
+
+    .badge-completed {
+        background: rgba(34, 197, 94, 0.12);
+        color: #16a34a;
+    }
+
+    .badge-cancelled {
+        background: rgba(239, 68, 68, 0.12);
+        color: #dc2626;
+    }
+
+    /* ===== 3-DOT MENU ===== */
+    .menu-container {
+        position: relative;
+    }
+
+    .dots-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 8px 12px;
+        color: var(--muted);
+        transition: all 0.2s;
+        border-radius: 6px;
+    }
+
+    .dots-btn:hover {
+        background: var(--surface2);
+        color: var(--accent);
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        min-width: 160px;
+        display: none;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 10px 16px;
+        text-decoration: none;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+
+    .dropdown-menu a:hover {
+        background: var(--surface2);
+        color: var(--accent);
+    }
+
+    /* ===== MODAL STYLES ===== */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-overlay.open {
+        display: flex;
+    }
+
+    .modal-container {
+        background: var(--surface);
+        border-radius: 16px;
+        width: 90%;
+        max-width: 600px;
+        max-height: 85vh;
+        overflow-y: auto;
+        animation: slideUp 0.3s ease;
+        border: 1px solid var(--border);
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface2);
+        border-radius: 16px 16px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        color: var(--accent);
+        font-family: var(--font-head);
+        font-size: 18px;
+    }
+
+    .modal-header h3 i {
+        margin-right: 8px;
+    }
+
+    .close-modal {
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--muted);
+        transition: all 0.2s;
+    }
+
+    .close-modal:hover {
+        color: var(--danger);
+        transform: rotate(90deg);
+    }
+
+    .modal-body {
+        padding: 24px;
+    }
+
+    .modal-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+
+    /* Detail Sections */
+    .detail-section {
+        margin-bottom: 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .detail-section-header {
+        background: var(--surface2);
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--accent);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+    }
+
+    .detail-field {
+        padding: 10px 16px;
+        border-bottom: 1px solid #f0f0f0;
+        border-right: 1px solid #f0f0f0;
+    }
+
+    .detail-field:nth-child(even) {
+        border-right: none;
+    }
+
+    .detail-field.full-width {
+        grid-column: 1 / -1;
+        border-right: none;
+    }
+
+    .detail-field label {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    .detail-field .field-value {
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 500;
+        word-break: break-word;
+    }
+
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+        border-radius: 10px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+        font-weight: bold;
+    }
+
+    /* Form Styles */
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 6px;
+    }
+
+    .form-group select,
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 13px;
+        font-family: var(--font-body);
+        background: var(--surface);
+        color: var(--text);
+    }
+
+    .form-group select:focus,
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+    }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: var(--muted);
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+        background: #e0e0e0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px;
+        color: var(--muted);
+    }
 </style>
 
 <!-- Page Header -->
@@ -349,28 +675,28 @@
         <div class="stat-icon blue">📋</div>
         <div>
             <div class="stat-label">Total Bookings</div>
-            <div class="stat-value blue">{{ total_bookings|default:"38" }}</div>
+            <div class="stat-value blue">{{ total_bookings|default:"0" }}</div>
         </div>
     </div>
     <div class="stat-card">
         <div class="stat-icon yellow">⏳</div>
         <div>
             <div class="stat-label">Pending</div>
-            <div class="stat-value yellow">{{ pending_bookings|default:"10" }}</div>
+            <div class="stat-value yellow">{{ pending_bookings|default:"0" }}</div>
         </div>
     </div>
     <div class="stat-card">
         <div class="stat-icon green">✅</div>
         <div>
             <div class="stat-label">Completed</div>
-            <div class="stat-value green">{{ completed_bookings|default:"24" }}</div>
+            <div class="stat-value green">{{ completed_bookings|default:"0" }}</div>
         </div>
     </div>
     <div class="stat-card">
         <div class="stat-icon red">❌</div>
         <div>
             <div class="stat-label">Cancelled</div>
-            <div class="stat-value red">{{ cancelled_bookings|default:"4" }}</div>
+            <div class="stat-value red">{{ cancelled_bookings|default:"0" }}</div>
         </div>
     </div>
 </div>
@@ -384,7 +710,7 @@
     <button class="tab-btn" onclick="switchTab('cancelled', event)">❌ Cancelled</button>
 </div>
 
-<!-- ===== ALL BOOKINGS TAB ===== -->
+<!-- All Bookings Tab -->
 <div class="tab-content active" id="tab-all">
     <div class="card">
         <div class="card-header">
@@ -394,23 +720,17 @@
             <div class="filter-bar">
                 <div class="search-wrapper">
                     <span class="search-icon">🔍</span>
-                    <input type="text" class="search-input"
-                           placeholder="Search by customer name, service or booking ID..."
-                           onkeyup="filterTable('allTable', this.value)">
+                    <input type="text" class="search-input" id="allSearch"
+                        placeholder="Search by customer name, service or booking ID..."
+                        onkeyup="filterTable('allTable', this.value)">
                 </div>
-                <select class="filter-select" onchange="filterByStatus('allTable', this.value)">
+                <select class="filter-select" id="allStatusFilter" onchange="filterByStatus('allTable', this.value)">
                     <option value="">All Status</option>
                     <option value="pending">⏳ Pending</option>
                     <option value="ongoing">🔄 Ongoing</option>
+                    <option value="assigned">🎯 Assigned</option>
                     <option value="completed">✅ Completed</option>
                     <option value="cancelled">❌ Cancelled</option>
-                </select>
-                <select class="filter-select" onchange="filterTable('allTable', this.value)">
-                    <option value="">All Services</option>
-                    <option>Electrician</option>
-                    <option>Plumber</option>
-                    <option>Carpenter</option>
-                    <option>Painter</option>
                 </select>
             </div>
 
@@ -421,145 +741,50 @@
                             <th>Booking ID</th>
                             <th>Customer</th>
                             <th>Service</th>
-                            <th>Partner</th>
                             <th>Date</th>
                             <th>Amount</th>
                             <th>Status</th>
-                            <th>Actions</th>
+                            <th style="width:50px"></th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% if bookings %}
-                            {% for booking in bookings %}
-                            <tr data-status="{{ booking.status }}">
-                                <td><span class="booking-id">#{{ booking.id }}</span></td>
-                                <td>
-                                    <div class="customer-cell">
-                                        <div class="avatar">{{ booking.customer|slice:":2"|upper }}</div>
-                                        <div>
-                                            <div class="name-text">{{ booking.customer }}</div>
-                                            <div class="email-text">{{ booking.phone }}</div>
-                                        </div>
+                        {% for booking in bookings %}
+                        <tr data-status="{{ booking.status }}" data-id="{{ booking.id }}"
+                            data-email="{{ booking.customer_email|default:'' }}"
+                            data-address="{{ booking.customer_address|default:'' }}"
+                            data-partner="{{ booking.assigned_partner_name|default:'' }}"
+                            data-time="{{ booking.preferred_time|default:'Flexible' }}"
+                            data-service="{{ booking.service_name }}"
+                            data-date="{{ booking.preferred_date|date:'d M Y' }}">
+                            <td><span class="booking-id">#{{ booking.booking_id|default:booking.id }}</span></td>
+                            <td>
+                                <div class="customer-cell">
+                                    <div class="avatar">{{ booking.customer_name|slice:":2"|upper }}</div>
+                                    <div>
+                                        <div class="name-text">{{ booking.customer_name }}</div>
+                                        <div class="email-text">{{ booking.customer_phone }}</div>
                                     </div>
-                                </td>
-                                <td>{{ booking.service }}</td>
-                                <td>{{ booking.partner }}</td>
-                                <td>{{ booking.date|date:"d M Y" }}</td>
-                                <td>₹{{ booking.amount }}</td>
-                                <td><span class="badge badge-{{ booking.status }}">{{ booking.status|capfirst }}</span></td>
-                                <td>
-                                    <div class="action-btns">
-                                        <button class="btn btn-view">View</button>
-                                        <button class="btn btn-assign">Assign</button>
-                                        <button class="btn btn-complete">Complete</button>
-                                        <button class="btn btn-cancel">Cancel</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        {% else %}
-                            <!-- Sample rows -->
-                            <tr data-status="pending">
-                                <td><span class="booking-id">#1001</span></td>
-                                <td>
-                                    <div class="customer-cell">
-                                        <div class="avatar">AN</div>
-                                        <div>
-                                            <div class="name-text">Anjali Nair</div>
-                                            <div class="email-text">9876543210</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Electrician</td>
-                                <td>TechCare Solutions</td>
-                                <td>12 Mar 2025</td>
-                                <td>₹500</td>
-                                <td><span class="badge badge-pending">Pending</span></td>
-                                <td>
-                                    <div class="action-btns">
-                                        <button class="btn btn-view">View</button>
-                                        <button class="btn btn-assign">Assign</button>
-                                        <button class="btn btn-complete">Complete</button>
-                                        <button class="btn btn-cancel">Cancel</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr data-status="ongoing">
-                                <td><span class="booking-id">#1002</span></td>
-                                <td>
-                                    <div class="customer-cell">
-                                        <div class="avatar">RS</div>
-                                        <div>
-                                            <div class="name-text">Rahul Sharma</div>
-                                            <div class="email-text">9812345678</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Plumber</td>
-                                <td>HomeServe India</td>
-                                <td>11 Mar 2025</td>
-                                <td>₹750</td>
-                                <td><span class="badge badge-ongoing">Ongoing</span></td>
-                                <td>
-                                    <div class="action-btns">
-                                        <button class="btn btn-view">View</button>
-                                        <button class="btn btn-assign">Assign</button>
-                                        <button class="btn btn-complete">Complete</button>
-                                        <button class="btn btn-cancel">Cancel</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr data-status="completed">
-                                <td><span class="booking-id">#1003</span></td>
-                                <td>
-                                    <div class="customer-cell">
-                                        <div class="avatar">PK</div>
-                                        <div>
-                                            <div class="name-text">Priya Kumar</div>
-                                            <div class="email-text">9845612345</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Carpenter</td>
-                                <td>Ramesh Kumar</td>
-                                <td>10 Mar 2025</td>
-                                <td>₹1200</td>
-                                <td><span class="badge badge-completed">Completed</span></td>
-                                <td>
-                                    <div class="action-btns">
-                                        <button class="btn btn-view">View</button>
-                                        <button class="btn btn-assign">Assign</button>
-                                        <button class="btn btn-complete">Complete</button>
-                                        <button class="btn btn-cancel">Cancel</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr data-status="cancelled">
-                                <td><span class="booking-id">#1004</span></td>
-                                <td>
-                                    <div class="customer-cell">
-                                        <div class="avatar">MV</div>
-                                        <div>
-                                            <div class="name-text">Mohan Verma</div>
-                                            <div class="email-text">9867543210</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Painter</td>
-                                <td>BuildFix Corp</td>
-                                <td>09 Mar 2025</td>
-                                <td>₹2000</td>
-                                <td><span class="badge badge-cancelled">Cancelled</span></td>
-                                <td>
-                                    <div class="action-btns">
-                                        <button class="btn btn-view">View</button>
-                                        <button class="btn btn-assign">Assign</button>
-                                        <button class="btn btn-complete">Complete</button>
-                                        <button class="btn btn-cancel">Cancel</button>
-                                    </div>
-                                </td>
-                            </tr>
-                        {% endif %}
+                                </div>
+                            </td>
+                            <td>{{ booking.service_name }}</td>
+                            <td>{{ booking.preferred_date|date:"d M Y" }}</td>
+                            <td>₹{{ booking.total_amount|default:booking.price }}</td>
+                            <td><span class="badge badge-{{ booking.status }}">{{ booking.status|capfirst }}</span></td>
+                            <td class="menu-container">
+                                <button class="dots-btn" onclick="toggleMenu(event, {{ booking.id }})">⋮</button>
+                                <div class="dropdown-menu" id="menu-{{ booking.id }}">
+                                    <a onclick="viewDetails('{{ booking.booking_id|default:booking.id }}')">👁️ View
+                                        Details</a>
+                                    <a onclick="openUpdateModal({{ booking.id }})">✏️ Update & Assign</a>
+                                    <a onclick="deleteBooking({{ booking.id }})">🗑️ Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="empty-state">No bookings found</td>
+                        </tr>
+                        {% endfor %}
                     </tbody>
                 </table>
             </div>
@@ -567,252 +792,329 @@
     </div>
 </div>
 
-<!-- ===== PENDING TAB ===== -->
-<div class="tab-content" id="tab-pending">
-    <div class="card">
-        <div class="card-header"><h3>⏳ Pending Bookings</h3></div>
-        <div class="card-body">
-            <div class="filter-bar">
-                <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" class="search-input" placeholder="Search pending bookings...">
-                </div>
-                <select class="filter-select">
-                    <option value="">All Services</option>
-                    <option>Electrician</option>
-                    <option>Plumber</option>
-                    <option>Carpenter</option>
-                    <option>Painter</option>
+<!-- View Details Modal -->
+<div id="viewModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="fas fa-info-circle"></i> Booking Details</h3>
+            <span class="close-modal" onclick="closeModal('viewModal')">&times;</span>
+        </div>
+        <div class="modal-body" id="viewModalBody"></div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('viewModal')">Close</button>
+            <button class="btn-primary" onclick="closeModal('viewModal'); openUpdateModal(currentViewId)">✏️ Update
+                Status</button>
+        </div>
+    </div>
+</div>
+
+<!-- Update & Assign Modal -->
+<div id="updateModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="fas fa-edit"></i> Update Booking & Assign Partner</h3>
+            <span class="close-modal" onclick="closeModal('updateModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="updateBookingId">
+            <div class="detail-section">
+                <div class="detail-section-header">📋 Work Details</div>
+                <div id="workDetails"></div>
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select id="updateStatus" class="filter-select">
+                    <option value="pending">⏳ Pending</option>
+                    <option value="assigned">🎯 Assigned</option>
+                    <option value="ongoing">🔄 Ongoing</option>
+                    <option value="completed">✅ Completed</option>
+                    <option value="cancelled">❌ Cancelled</option>
                 </select>
             </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Booking ID</th>
-                            <th>Customer</th>
-                            <th>Service</th>
-                            <th>Date</th>
-                            <th>Amount</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="booking-id">#1001</span></td>
-                            <td>
-                                <div class="customer-cell">
-                                    <div class="avatar">AN</div>
-                                    <div>
-                                        <div class="name-text">Anjali Nair</div>
-                                        <div class="email-text">9876543210</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Electrician</td>
-                            <td>12 Mar 2025</td>
-                            <td>₹500</td>
-                            <td>
-                                <div class="action-btns">
-                                    <button class="btn btn-view">View</button>
-                                    <button class="btn btn-assign">Assign Partner</button>
-                                    <button class="btn btn-cancel">Cancel</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="form-group">
+                <label>Assign Partner</label>
+                <input type="text" id="updatePartner" placeholder="Enter partner name">
+            </div>
+            <div class="form-group">
+                <label>Admin Notes</label>
+                <textarea id="updateNotes" rows="3" placeholder="Add notes about this update..."></textarea>
             </div>
         </div>
-    </div>
-</div>
-
-<!-- ===== ONGOING TAB ===== -->
-<div class="tab-content" id="tab-ongoing">
-    <div class="card">
-        <div class="card-header"><h3>🔄 Ongoing Bookings</h3></div>
-        <div class="card-body">
-            <div class="filter-bar">
-                <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" class="search-input" placeholder="Search ongoing bookings...">
-                </div>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Booking ID</th>
-                            <th>Customer</th>
-                            <th>Service</th>
-                            <th>Partner</th>
-                            <th>Date</th>
-                            <th>Amount</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="booking-id">#1002</span></td>
-                            <td>
-                                <div class="customer-cell">
-                                    <div class="avatar">RS</div>
-                                    <div>
-                                        <div class="name-text">Rahul Sharma</div>
-                                        <div class="email-text">9812345678</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Plumber</td>
-                            <td>HomeServe India</td>
-                            <td>11 Mar 2025</td>
-                            <td>₹750</td>
-                            <td>
-                                <div class="action-btns">
-                                    <button class="btn btn-view">View</button>
-                                    <button class="btn btn-complete">Complete</button>
-                                    <button class="btn btn-cancel">Cancel</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ===== COMPLETED TAB ===== -->
-<div class="tab-content" id="tab-completed">
-    <div class="card">
-        <div class="card-header"><h3>✅ Completed Bookings</h3></div>
-        <div class="card-body">
-            <div class="filter-bar">
-                <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" class="search-input" placeholder="Search completed bookings...">
-                </div>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Booking ID</th>
-                            <th>Customer</th>
-                            <th>Service</th>
-                            <th>Partner</th>
-                            <th>Date</th>
-                            <th>Amount</th>
-                            <th>Rating</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="booking-id">#1003</span></td>
-                            <td>
-                                <div class="customer-cell">
-                                    <div class="avatar">PK</div>
-                                    <div>
-                                        <div class="name-text">Priya Kumar</div>
-                                        <div class="email-text">9845612345</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Carpenter</td>
-                            <td>Ramesh Kumar</td>
-                            <td>10 Mar 2025</td>
-                            <td>₹1200</td>
-                            <td>⭐ 4.8</td>
-                            <td>
-                                <div class="action-btns">
-                                    <button class="btn btn-view">View</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ===== CANCELLED TAB ===== -->
-<div class="tab-content" id="tab-cancelled">
-    <div class="card">
-        <div class="card-header"><h3>❌ Cancelled Bookings</h3></div>
-        <div class="card-body">
-            <div class="filter-bar">
-                <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" class="search-input" placeholder="Search cancelled bookings...">
-                </div>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Booking ID</th>
-                            <th>Customer</th>
-                            <th>Service</th>
-                            <th>Date</th>
-                            <th>Amount</th>
-                            <th>Reason</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="booking-id">#1004</span></td>
-                            <td>
-                                <div class="customer-cell">
-                                    <div class="avatar">MV</div>
-                                    <div>
-                                        <div class="name-text">Mohan Verma</div>
-                                        <div class="email-text">9867543210</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Painter</td>
-                            <td>09 Mar 2025</td>
-                            <td>₹2000</td>
-                            <td>Customer cancelled</td>
-                            <td>
-                                <div class="action-btns">
-                                    <button class="btn btn-view">View</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('updateModal')">Cancel</button>
+            <button class="btn-primary" onclick="saveUpdate()">💾 Save Changes</button>
         </div>
     </div>
 </div>
 
 <script>
+    let currentViewId = null;
+
     function switchTab(tab, event) {
         document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('tab-' + tab).classList.add('active');
-        event.target.classList.add('active');
+        if (event && event.target) event.target.classList.add('active');
     }
 
     function filterTable(tableId, query) {
         const table = document.getElementById(tableId);
-        const rows  = table.querySelectorAll('tbody tr');
+        if (!table) return;
+        const rows = table.querySelectorAll('tbody tr');
         query = query.toLowerCase();
         rows.forEach(row => {
-            row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+            if (!row.querySelector('.empty-state')) {
+                row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+            }
         });
     }
 
     function filterByStatus(tableId, status) {
         const table = document.getElementById(tableId);
-        const rows  = table.querySelectorAll('tbody tr');
+        if (!table) return;
+        const rows = table.querySelectorAll('tbody tr');
         rows.forEach(row => {
-            row.style.display = (!status || row.dataset.status === status) ? '' : 'none';
+            if (!row.querySelector('.empty-state')) {
+                const rowStatus = row.getAttribute('data-status');
+                row.style.display = (!status || rowStatus === status) ? '' : 'none';
+            }
         });
+    }
+
+    function toggleMenu(event, id) {
+        event.stopPropagation();
+        document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+        const menu = document.getElementById(`menu-${id}`);
+        if (menu) menu.classList.toggle('show');
+    }
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+    });
+
+    function viewDetails(bookingId) {
+        currentViewId = bookingId;
+
+        // Find the row by looking at the first cell (Booking ID column)
+        const rows = document.querySelectorAll('#allTable tbody tr');
+        let row = null;
+
+        for (let i = 0; i < rows.length; i++) {
+            const firstCell = rows[i].cells[0]?.innerText;
+            if (firstCell && firstCell.includes(bookingId)) {
+                row = rows[i];
+                break;
+            }
+        }
+
+        if (!row) {
+            alert('Booking not found. Please refresh the page and try again.');
+            return;
+        }
+
+        // Get data directly from table cells (same as booking management page)
+        const customerName = row.cells[1]?.querySelector('.name-text')?.innerText || row.cells[1]?.innerText.split('\n')[0] || 'N/A';
+        const customerPhone = row.cells[1]?.querySelector('.email-text')?.innerText || 'N/A';
+        const serviceName = row.cells[2]?.innerText || 'N/A';
+        const bookingDate = row.cells[3]?.innerText || 'N/A';
+        const amount = row.cells[4]?.innerText.replace('₹', '') || '0';
+
+        // Get status from badge (same as booking management page)
+        const statusBadge = row.cells[5]?.querySelector('.badge');
+        let status = 'pending';
+        if (statusBadge) {
+            const statusText = statusBadge.innerText.trim().toLowerCase();
+            if (statusText.includes('pending')) status = 'pending';
+            else if (statusText.includes('assigned')) status = 'assigned';
+            else if (statusText.includes('ongoing')) status = 'ongoing';
+            else if (statusText.includes('progress')) status = 'progress';
+            else if (statusText.includes('completed')) status = 'completed';
+            else if (statusText.includes('cancelled')) status = 'cancelled';
+        }
+
+        // Get additional data from dataset (if available)
+        const email = row.dataset.email || '—';
+        const address = row.dataset.address || 'Not provided';
+        const partnerName = row.dataset.partner || 'Not assigned';
+        const bookingTime = row.dataset.time || 'Flexible';
+
+        const modalBody = document.getElementById('viewModalBody');
+
+        modalBody.innerHTML = `
+        <div class="profile-header">
+            <div class="profile-avatar">${getInitials(customerName)}</div>
+            <div class="profile-info">
+                <h3>${escapeHtml(customerName)}</h3>
+                <p>${escapeHtml(customerPhone)} | ${escapeHtml(email)}</p>
+            </div>
+        </div>
+        
+        <div class="detail-section">
+            <div class="detail-section-header">📋 Booking Information</div>
+            <div class="detail-grid">
+                <div class="detail-field"><label>Booking ID</label><div class="field-value">#${bookingId}</div></div>
+                <div class="detail-field"><label>Service</label><div class="field-value">${escapeHtml(serviceName)}</div></div>
+                <div class="detail-field"><label>Booking Date</label><div class="field-value">${escapeHtml(bookingDate)}</div></div>
+                <div class="detail-field"><label>Booking Time</label><div class="field-value">${escapeHtml(bookingTime)}</div></div>
+                <div class="detail-field"><label>Total Amount</label><div class="field-value">₹${amount}</div></div>
+                <div class="detail-field"><label>Status</label><div class="field-value"><span class="badge badge-${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span></div></div>
+            </div>
+        </div>
+        
+        <div class="detail-section">
+            <div class="detail-section-header">📍 Location</div>
+            <div class="detail-grid">
+                <div class="detail-field full-width"><label>Address</label><div class="field-value">${escapeHtml(address)}</div></div>
+            </div>
+        </div>
+        
+        <div class="detail-section">
+            <div class="detail-section-header">👤 Assigned Partner</div>
+            <div class="detail-grid">
+                <div class="detail-field full-width"><label>Partner Name</label><div class="field-value">${escapeHtml(partnerName)}</div></div>
+            </div>
+        </div>
+    `;
+
+        document.getElementById('viewModal').classList.add('open');
+    }
+
+    function openUpdateModal(id) {
+        currentViewId = id;
+
+        // Find the row by looking at the first cell
+        const rows = document.querySelectorAll('#allTable tbody tr');
+        let row = null;
+
+        for (let i = 0; i < rows.length; i++) {
+            const firstCell = rows[i].cells[0]?.innerText;
+            if (firstCell && firstCell.includes(id)) {
+                row = rows[i];
+                break;
+            }
+        }
+
+        if (!row) {
+            alert('Booking not found. Please refresh the page and try again.');
+            return;
+        }
+
+        const serviceName = row.cells[2]?.innerText || 'N/A';
+        const bookingDate = row.cells[3]?.innerText || 'N/A';
+        const bookingTime = row.dataset.time || 'Flexible';
+        const amount = row.cells[4]?.innerText.replace('₹', '') || '0';
+        const partnerName = row.dataset.partner || '';
+
+        const statusBadge = row.cells[5]?.querySelector('.badge');
+        let status = 'pending';
+        if (statusBadge) {
+            const statusText = statusBadge.innerText.trim().toLowerCase();
+            if (statusText.includes('pending')) status = 'pending';
+            else if (statusText.includes('assigned')) status = 'assigned';
+            else if (statusText.includes('ongoing')) status = 'ongoing';
+            else if (statusText.includes('progress')) status = 'progress';
+            else if (statusText.includes('completed')) status = 'completed';
+            else if (statusText.includes('cancelled')) status = 'cancelled';
+        }
+
+        document.getElementById('updateBookingId').value = id;
+        document.getElementById('updateStatus').value = status;
+        document.getElementById('updatePartner').value = partnerName;
+        document.getElementById('updateNotes').value = '';
+
+        document.getElementById('workDetails').innerHTML = `
+        <div class="detail-grid">
+            <div class="detail-field"><label>Service</label><div class="field-value">${escapeHtml(serviceName)}</div></div>
+            <div class="detail-field"><label>Date</label><div class="field-value">${escapeHtml(bookingDate)}</div></div>
+            <div class="detail-field"><label>Time</label><div class="field-value">${escapeHtml(bookingTime)}</div></div>
+            <div class="detail-field"><label>Amount</label><div class="field-value">₹${amount}</div></div>
+        </div>
+    `;
+
+        document.getElementById('updateModal').classList.add('open');
+    }
+    function saveUpdate() {
+        const id = document.getElementById('updateBookingId').value;
+        const status = document.getElementById('updateStatus').value;
+        const partner = document.getElementById('updatePartner').value;
+        const notes = document.getElementById('updateNotes').value;
+
+        fetch(`/bookings/${id}/update/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCsrfToken()
+            },
+            body: JSON.stringify({ status: status, partner_name: partner, admin_notes: notes })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('✅ Booking updated successfully!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(() => alert('Network error'));
+        closeModal('updateModal');
+    }
+
+    function deleteBooking(id) {
+        if (confirm('Are you sure you want to delete this booking? This action cannot be undone.')) {
+            fetch(`/bookings/${id}/delete/`, {
+                method: 'DELETE',
+                headers: { 'X-CSRFToken': getCsrfToken() }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        alert('Booking deleted successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error: ' + data.message);
+                    }
+                })
+                .catch(() => alert('Network error'));
+        }
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('open');
+    }
+
+    function getCsrfToken() {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, 10) === 'csrftoken=') {
+                    cookieValue = decodeURIComponent(cookie.substring(10));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function getInitials(name) {
+        if (!name) return '?';
+        return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    window.onclick = function (event) {
+        if (event.target.classList && event.target.classList.contains('modal-overlay')) {
+            closeModal('viewModal');
+            closeModal('updateModal');
+        }
     }
 </script>
 

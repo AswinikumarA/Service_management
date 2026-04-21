@@ -1,26 +1,31 @@
 {% extends 'layout/base.html' %}
+{% load static %}
 
 {% block title %}Corporate Partners | ServiceMS{% endblock %}
-{% include 'layout/topbar.html' %}
 
 {% block content %}
+
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
     :root {
-        --bg:#f4f6f8;
-        --surface:#ffffff;
-        --surface2:#eaf2fb;
-        --border:#d0e3f5;
-        --accent:#1e88e5;
-        --accent2:#1565c0;
-        --success:#22d172;
-        --warning:#f5a623;
-        --danger:#ff4d6d;
-        --text:#1a1a2e;
-        --muted:#888888;
-        --font-head:'Poppins',sans-serif;
-        --font-body:'DM Sans',sans-serif;
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface2: #eaf2fb;
+        --border: #d0e3f5;
+        --accent: #1e88e5;
+        --accent2: #1565c0;
+        --success: #22d172;
+        --warning: #f5a623;
+        --danger: #ff4d6d;
+        --text: #1a1a2e;
+        --muted: #888888;
+        --font-head: 'Poppins', sans-serif;
+        --font-body: 'DM Sans', sans-serif;
     }
 
     body {
@@ -48,7 +53,7 @@
     /* ===== STATS ROW ===== */
     .stats-row {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         gap: 16px;
         margin-bottom: 28px;
     }
@@ -58,7 +63,28 @@
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 20px;
-        box-shadow: 0 2px 12px rgba(30,136,229,0.08);
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(30, 136, 229, 0.15);
+        border-color: var(--accent);
+    }
+
+    .stat-card.active {
+        border-color: var(--accent);
+        background: var(--surface2);
+    }
+
+    .stat-value {
+        font-family: var(--font-head);
+        font-size: 1.8rem;
+        font-weight: 700;
     }
 
     .stat-label {
@@ -68,23 +94,32 @@
         text-transform: uppercase;
     }
 
-    .stat-value {
-        font-family: var(--font-head);
-        font-size: 1.8rem;
-        font-weight: 700;
+    .stat-card:nth-child(1) .stat-value {
+        color: var(--accent);
     }
 
-    .stat-card:nth-child(1) .stat-value { color: var(--accent); }
-    .stat-card:nth-child(2) .stat-value { color: var(--success); }
-    .stat-card:nth-child(3) .stat-value { color: var(--warning); }
-    .stat-card:nth-child(4) .stat-value { color: var(--accent2); }
+    .stat-card:nth-child(2) .stat-value {
+        color: var(--warning);
+    }
+
+    .stat-card:nth-child(3) .stat-value {
+        color: var(--success);
+    }
+
+    .stat-card:nth-child(4) .stat-value {
+        color: var(--accent2);
+    }
+
+    .stat-card:nth-child(5) .stat-value {
+        color: var(--danger);
+    }
 
     /* ===== CARD ===== */
     .card {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 14px;
-        box-shadow: 0 2px 12px rgba(30,136,229,0.08);
+        box-shadow: 0 2px 12px rgba(30, 136, 229, 0.08);
         margin-bottom: 24px;
     }
 
@@ -96,6 +131,8 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
     .card-header h3 {
@@ -103,9 +140,11 @@
         color: var(--accent);
     }
 
-    .card-body { padding: 24px; }
+    .card-body {
+        padding: 24px;
+    }
 
-    /* ===== SEARCH & FILTER BAR ===== */
+    /* ===== FILTER BAR ===== */
     .filter-bar {
         display: flex;
         gap: 12px;
@@ -125,207 +164,409 @@
         background: white;
     }
 
-    .filter-bar input { flex: 1; min-width: 200px; }
+    .filter-bar input {
+        flex: 1;
+        min-width: 200px;
+    }
 
     .filter-bar input:focus,
     .filter-bar select:focus {
         border-color: var(--accent);
     }
 
-    .add-btn {
+    .reset-btn {
         padding: 9px 20px;
-        background: linear-gradient(135deg, var(--accent), var(--accent2));
-        color: white;
+        background: #f0f0f0;
+        color: #666;
         border: none;
         border-radius: 8px;
         font-size: 14px;
         font-weight: 600;
         cursor: pointer;
-        font-family: var(--font-body);
-        white-space: nowrap;
-        transition: transform 0.2s;
+        transition: all 0.2s;
     }
 
-    .add-btn:hover { transform: translateY(-1px); }
+    .reset-btn:hover {
+        background: #e0e0e0;
+    }
 
     /* ===== TABLE ===== */
-    .table-wrapper {
-        overflow-x: auto;
-    }
-
-    table {
+    .partners-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 14px;
     }
 
-    thead {
-        background: var(--surface2);
-    }
-
-    thead th {
-        padding: 12px 16px;
+    .partners-table th {
         text-align: left;
-        font-family: var(--font-head);
-        font-size: 12px;
-        color: var(--accent);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        padding: 14px 12px;
+        background: #f8f9fa;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
         border-bottom: 1px solid var(--border);
     }
 
-    tbody tr {
-        border-bottom: 1px solid #f0f4f8;
-        transition: background 0.15s;
-    }
-
-    tbody tr:hover { background: var(--surface2); }
-
-    tbody td {
-        padding: 14px 16px;
+    .partners-table td {
+        padding: 14px 12px;
+        font-size: 13px;
         color: var(--text);
+        border-bottom: 1px solid #f0f0f0;
         vertical-align: middle;
     }
 
-    /* ===== PARTNER AVATAR ===== */
-    .partner-avatar {
-        width: 38px;
-        height: 38px;
+    .partners-table tr:hover {
+        background: #fafbfc;
+    }
+
+    /* ===== STATUS BADGES ===== */
+    .status-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        display: inline-block;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: rgba(245, 166, 35, 0.12);
+        color: #c47d00;
+    }
+
+    .status-reviewed {
+        background: rgba(30, 136, 229, 0.12);
+        color: var(--accent);
+    }
+
+    .status-approved {
+        background: rgba(34, 209, 114, 0.12);
+        color: #15a058;
+    }
+
+    .status-rejected {
+        background: rgba(255, 77, 109, 0.12);
+        color: #cc2244;
+    }
+
+    /* ===== 3-DOT MENU ===== */
+    .menu-container {
+        position: relative;
+    }
+
+    .dot-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 5px 10px;
+        color: var(--muted);
+        transition: all 0.2s;
+        border-radius: 6px;
+    }
+
+    .dot-btn:hover {
+        background: var(--surface2);
+        color: var(--accent);
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: white;
+        border: 1px solid var(--border);
         border-radius: 10px;
+        min-width: 160px;
+        display: none;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 10px 16px;
+        text-decoration: none;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+
+    .dropdown-menu a:hover {
+        background: var(--surface2);
+        color: var(--accent);
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-overlay.open {
+        display: flex;
+    }
+
+    .modal-container {
+        background: white;
+        border-radius: 16px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 85vh;
+        overflow-y: auto;
+        animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        color: var(--accent);
+        font-family: var(--font-head);
+    }
+
+    .modal-body {
+        padding: 24px;
+    }
+
+    .modal-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+
+    .btn-update {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary {
+        background: #f0f0f0;
+        color: #666;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .close-modal {
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--muted);
+        transition: all 0.2s;
+    }
+
+    .close-modal:hover {
+        color: var(--danger);
+        transform: rotate(90deg);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: var(--muted);
+    }
+
+    /* View Details Modal Specific Styles */
+    .detail-section {
+        margin-bottom: 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .detail-section-header {
+        background: var(--surface2);
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--accent);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+    }
+
+    .detail-field {
+        padding: 10px 16px;
+        border-bottom: 1px solid #f0f0f0;
+        border-right: 1px solid #f0f0f0;
+    }
+
+    .detail-field:nth-child(even) {
+        border-right: none;
+    }
+
+    .detail-field.full-width {
+        grid-column: 1 / -1;
+        border-right: none;
+    }
+
+    .detail-field label {
+        display: block;
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    .detail-field .field-value {
+        font-size: 14px;
+        color: #1a2a3a;
+        font-weight: 500;
+        word-break: break-word;
+    }
+
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+        border-radius: 10px;
+    }
+
+    .profile-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
         background: linear-gradient(135deg, var(--accent), var(--accent2));
         display: flex;
         align-items: center;
         justify-content: center;
+        font-size: 28px;
         color: white;
-        font-weight: 700;
-        font-size: 14px;
+        font-weight: bold;
     }
 
-    .partner-info {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .partner-name { font-weight: 600; color: var(--text); }
-    .partner-email { font-size: 12px; color: var(--muted); }
-
-    /* ===== STATUS BADGE ===== */
-    .badge {
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    .badge-active {
-        background: rgba(34,209,114,0.12);
-        color: #15a058;
-    }
-
-    .badge-pending {
-        background: rgba(245,166,35,0.12);
-        color: #c47d00;
-    }
-
-    .badge-inactive {
-        background: rgba(255,77,109,0.12);
-        color: #cc2244;
-    }
-
-    /* ===== ACTION BUTTONS ===== */
-    .action-btns { display: flex; gap: 8px; }
-
-    .btn-view {
-        padding: 5px 12px;
-        background: var(--surface2);
-        color: var(--accent);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        font-size: 12px;
-        cursor: pointer;
-        font-family: var(--font-body);
-        transition: 0.2s;
-    }
-
-    .btn-edit {
-        padding: 5px 12px;
-        background: rgba(34,209,114,0.1);
-        color: #15a058;
-        border: 1px solid rgba(34,209,114,0.3);
-        border-radius: 6px;
-        font-size: 12px;
-        cursor: pointer;
-        font-family: var(--font-body);
-        transition: 0.2s;
-    }
-
-    .btn-delete {
-        padding: 5px 12px;
-        background: rgba(255,77,109,0.1);
-        color: #cc2244;
-        border: 1px solid rgba(255,77,109,0.3);
-        border-radius: 6px;
-        font-size: 12px;
-        cursor: pointer;
-        font-family: var(--font-body);
-        transition: 0.2s;
-    }
-
-    .btn-view:hover { background: var(--accent); color: white; }
-    .btn-edit:hover { background: #22d172; color: white; }
-    .btn-delete:hover { background: #ff4d6d; color: white; }
-
-    /* ===== PAGINATION ===== */
-    .pagination {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 6px;
-        margin-top: 20px;
-    }
-
-    .page-btn {
-        padding: 6px 12px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: white;
+    .profile-info h3 {
+        margin: 0 0 5px 0;
+        font-size: 20px;
         color: var(--text);
-        font-size: 13px;
-        cursor: pointer;
-        transition: 0.2s;
     }
 
-    .page-btn:hover, .page-btn.active {
-        background: var(--accent);
-        color: white;
-        border-color: var(--accent);
+    .profile-info p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .status-badge-large {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .partners-table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        .card-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-field {
+            border-right: none;
+        }
+
+        .profile-header {
+            flex-direction: column;
+            text-align: center;
+        }
     }
 </style>
 
 <!-- Page Header -->
 <div class="page-header">
     <h1>🏢 Corporate Partners</h1>
-    <p>Manage all corporate partner accounts and their status</p>
+    <p>Manage corporate partner companies and their profiles</p>
 </div>
 
-<!-- Stats Row -->
+<!-- Stats Cards -->
 <div class="stats-row">
-    <div class="stat-card">
-        <div class="stat-label">Total Corporate</div>
-        <div class="stat-value">{{ partners.count|default:"0" }}</div>
+    <div class="stat-card" onclick="filterByStatus('all')">
+        <div class="stat-value">{{ total_count|default:"0" }}</div>
+        <div class="stat-label">Total</div>
     </div>
-    <div class="stat-card">
-        <div class="stat-label">Active</div>
-        <div class="stat-value">{{ active_count|default:"0" }}</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-label">Pending</div>
+    <div class="stat-card" onclick="filterByStatus('pending')">
         <div class="stat-value">{{ pending_count|default:"0" }}</div>
+        <div class="stat-label">Pending</div>
     </div>
-    <div class="stat-card">
-        <div class="stat-label">Inactive</div>
-        <div class="stat-value">{{ inactive_count|default:"0" }}</div>
+    <div class="stat-card" onclick="filterByStatus('approved')">
+        <div class="stat-value">{{ approved_count|default:"0" }}</div>
+        <div class="stat-label">Approved</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('reviewed')">
+        <div class="stat-value">{{ reviewed_count|default:"0" }}</div>
+        <div class="stat-label">Reviewed</div>
+    </div>
+    <div class="stat-card" onclick="filterByStatus('rejected')">
+        <div class="stat-value">{{ rejected_count|default:"0" }}</div>
+        <div class="stat-label">Rejected</div>
     </div>
 </div>
 
@@ -333,164 +574,330 @@
 <div class="card">
     <div class="card-header">
         <h3>Corporate Partners List</h3>
-        <button class="add-btn">+ Add Corporate Partner</button>
+        <button class="add-btn" onclick="window.location.href='/corporate-partners/add/'">+ Add Corporate
+            Partner</button>
     </div>
     <div class="card-body">
-
-        <!-- Filter Bar -->
         <div class="filter-bar">
-            <input type="text" placeholder="🔍 Search by name or email...">
-            <select>
-                <option value="">All Status</option>
-                <option>Active</option>
-                <option>Pending</option>
-                <option>Inactive</option>
+            <input type="text" id="searchInput" placeholder="🔍 Search by company name, email or phone..."
+                onkeyup="filterTable()">
+            <select id="statusFilter" onchange="filterTable()">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
             </select>
-            <select>
-                <option value="">All Services</option>
-                <option>Electrician</option>
-                <option>Plumber</option>
-                <option>Carpenter</option>
-                <option>Painter</option>
-            </select>
+            <button class="reset-btn" onclick="resetFilters()">Reset</button>
         </div>
 
-        <!-- Table -->
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Company</th>
-                        <th>Contact Person</th>
-                        <th>Service Type</th>
-                        <th>Location</th>
-                        <th>Status</th>
-                        <th>Joined</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% if partners %}
-                        {% for partner in partners %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td>
-                                <div class="partner-info">
-                                    <div class="partner-avatar">{{ partner.name|slice:":2"|upper }}</div>
-                                    <div>
-                                        <div class="partner-name">{{ partner.name }}</div>
-                                        <div class="partner-email">{{ partner.email }}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>{{ partner.contact_person }}</td>
-                            <td>{{ partner.service_type }}</td>
-                            <td>{{ partner.location }}</td>
-                            <td>
-                                <span class="badge badge-{{ partner.status }}">
-                                    {{ partner.status|capfirst }}
-                                </span>
-                            </td>
-                            <td>{{ partner.created_at|date:"d M Y" }}</td>
-                            <td>
-                                <div class="action-btns">
-                                    <button class="btn-view">View</button>
-                                    <button class="btn-edit">Edit</button>
-                                    <button class="btn-delete">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    {% else %}
-                        <!-- Sample static rows for now -->
-                        <tr>
-                            <td>1</td>
-                            <td>
-                                <div class="partner-info">
-                                    <div class="partner-avatar">TC</div>
-                                    <div>
-                                        <div class="partner-name">TechCare Solutions</div>
-                                        <div class="partner-email">techcare@email.com</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Rajesh Kumar</td>
-                            <td>Electrician</td>
-                            <td>Mumbai</td>
-                            <td><span class="badge badge-active">Active</span></td>
-                            <td>12 Jan 2025</td>
-                            <td>
-                                <div class="action-btns">
-                                    <button class="btn-view">View</button>
-                                    <button class="btn-edit">Edit</button>
-                                    <button class="btn-delete">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>
-                                <div class="partner-info">
-                                    <div class="partner-avatar">HS</div>
-                                    <div>
-                                        <div class="partner-name">HomeServe India</div>
-                                        <div class="partner-email">homeserve@email.com</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Priya Sharma</td>
-                            <td>Plumber</td>
-                            <td>Delhi</td>
-                            <td><span class="badge badge-pending">Pending</span></td>
-                            <td>05 Feb 2025</td>
-                            <td>
-                                <div class="action-btns">
-                                    <button class="btn-view">View</button>
-                                    <button class="btn-edit">Edit</button>
-                                    <button class="btn-delete">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>
-                                <div class="partner-info">
-                                    <div class="partner-avatar">BF</div>
-                                    <div>
-                                        <div class="partner-name">BuildFix Corp</div>
-                                        <div class="partner-email">buildfx@email.com</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Amit Verma</td>
-                            <td>Carpenter</td>
-                            <td>Bangalore</td>
-                            <td><span class="badge badge-inactive">Inactive</span></td>
-                            <td>20 Mar 2025</td>
-                            <td>
-                                <div class="action-btns">
-                                    <button class="btn-view">View</button>
-                                    <button class="btn-edit">Edit</button>
-                                    <button class="btn-delete">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                    {% endif %}
-                </tbody>
-            </table>
-        </div>
+        <table class="partners-table" id="partnersTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Company Name</th>
+                    <th>Authorized Person</th>
+                    <th>Services</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th style="width: 50px;"></th>
+                </tr>
+            </thead>
+            <tbody id="partnersTableBody">
+                {% for partner in partners %}
+                <tr data-status="{{ partner.status }}" data-id="{{ partner.id }}"
+                    data-company="{{ partner.company_name }}" data-auth="{{ partner.auth_person_name }}"
+                    data-email="{{ partner.company_email }}" data-phone="{{ partner.company_phone }}"
+                    data-gst="{{ partner.gst_number }}" data-pan="{{ partner.company_pan }}"
+                    data-year="{{ partner.year_estd }}" data-services="{{ partner.service_categories }}"
+                    data-employees="{{ partner.employee_count }}" data-address="{{ partner.office_address }}"
+                    data-city="{{ partner.city }}" data-license="{{ partner.license_number }}"
+                    data-radius="{{ partner.service_radius }}" data-work-start="{{ partner.work_start|time:'h:i A' }}"
+                    data-work-end="{{ partner.work_end|time:'h:i A' }}" data-working-days="{{ partner.working_days }}"
+                    data-available-staff="{{ partner.available_staff }}" data-base-charge="{{ partner.base_charge }}"
+                    data-bulk-discount="{{ partner.bulk_discount }}" data-account-holder="{{ partner.account_holder }}"
+                    data-bank-account="{{ partner.bank_account_number }}" data-ifsc="{{ partner.ifsc_code }}"
+                    data-upi="{{ partner.upi_id }}" data-created="{{ partner.created_at|date:'d M Y' }}"
+                    data-approved="{{ partner.approved_at|date:'d M Y'|default:'-' }}">
 
-        <!-- Pagination -->
-        <div class="pagination">
-            <button class="page-btn">← Prev</button>
-            <button class="page-btn active">1</button>
-            <button class="page-btn">2</button>
-            <button class="page-btn">3</button>
-            <button class="page-btn">Next →</button>
-        </div>
-
+                    <td style="font-weight: 600; color: var(--accent);">#{{ partner.id }}</td>
+                    <td>
+                        <strong>{{ partner.company_name }}</strong><br>
+                        <small style="color: #888;">{{ partner.company_email }} | {{ partner.company_phone }}</small>
+                    </td>
+                    <td>
+                        <strong>{{ partner.auth_person_name }}</strong><br>
+                        <small style="color: #888;">{{ partner.designation }}</small>
+                    </td>
+                    <td>{{ partner.service_categories|truncatechars:30|default:"Multi-Services" }}</td>
+                    <td>{{ partner.city|default:"Not set" }}</td>
+                    <td>
+                        <span class="status-badge status-{{ partner.status }}">
+                            {% if partner.status == 'pending' %}⏳ Pending
+                            {% elif partner.status == 'reviewed' %}📋 Reviewed
+                            {% elif partner.status == 'approved' %}✅ Approved
+                            {% elif partner.status == 'rejected' %}❌ Rejected
+                            {% else %}{{ partner.status|title }}{% endif %}
+                        </span>
+                    </td>
+                    <td>{{ partner.created_at|date:"d M Y" }}</td>
+                    <td class="menu-container">
+                        <button class="dot-btn" onclick="toggleMenu(event, {{ partner.id }})">⋮</button>
+                        <div class="dropdown-menu" id="menu-{{ partner.id }}">
+                            <a onclick="viewDetails({{ partner.id }})">👁️ View Details</a>
+                            <a onclick="editPartner({{ partner.id }})">✏️ Edit</a>
+                            <a onclick="deletePartner({{ partner.id }})">🗑️ Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-state">No corporate partners found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
 </div>
+
+<!-- View Details Modal -->
+<div id="viewDetailsModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="fas fa-building"></i> Corporate Partner Details</h3>
+            <span class="close-modal" onclick="closeModal('viewDetailsModal')">&times;</span>
+        </div>
+        <div class="modal-body" id="viewDetailsBody">
+            <!-- Dynamic content loaded by JavaScript -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('viewDetailsModal')">Close</button>
+            <button class="btn-update" onclick="editPartner(currentViewPartnerId)">✏️ Edit Partner</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentViewPartnerId = null;
+
+    // ==================== FILTER FUNCTIONS ====================
+    function filterTable() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const statusFilter = document.getElementById('statusFilter').value;
+        const rows = document.querySelectorAll('#partnersTableBody tr');
+
+        rows.forEach(row => {
+            if (row.cells.length === 1) return;
+            const text = row.innerText.toLowerCase();
+            const status = row.dataset.status || '';
+            const matchesSearch = text.includes(searchTerm);
+            const matchesStatus = statusFilter === 'all' || status === statusFilter;
+            row.style.display = (matchesSearch && matchesStatus) ? '' : 'none';
+        });
+    }
+
+    function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('statusFilter').value = 'all';
+        filterTable();
+    }
+
+    function filterByStatus(status) {
+        document.getElementById('statusFilter').value = status;
+        filterTable();
+    }
+
+    // ==================== 3-DOT MENU ====================
+    function toggleMenu(event, partnerId) {
+        event.stopPropagation();
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            if (menu.id !== `menu-${partnerId}`) menu.classList.remove('show');
+        });
+        const menu = document.getElementById(`menu-${partnerId}`);
+        if (menu) menu.classList.toggle('show');
+    }
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
+    });
+
+    // ==================== VIEW DETAILS ====================
+    function viewDetails(partnerId) {
+        currentViewPartnerId = partnerId;
+        const row = document.querySelector(`tr[data-id="${partnerId}"]`);
+        if (!row) return;
+
+        const data = row.dataset;
+        const modalBody = document.getElementById('viewDetailsBody');
+
+        modalBody.innerHTML = `
+            <div class="profile-header">
+                <div class="profile-avatar">${getInitials(data.company)}</div>
+                <div class="profile-info">
+                    <h3>${escapeHtml(data.company)}</h3>
+                    <p>${escapeHtml(data.email)} | ${escapeHtml(data.phone)}</p>
+                    <span class="status-badge status-${data.status} status-badge-large">${getStatusDisplay(data.status)}</span>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-section-header">🏢 Company Information</div>
+                <div class="detail-grid">
+                    <div class="detail-field"><label>Company Name</label><div class="field-value">${escapeHtml(data.company || '-')}</div></div>
+                    <div class="detail-field"><label>Email Address</label><div class="field-value">${escapeHtml(data.email || '-')}</div></div>
+                    <div class="detail-field"><label>Phone Number</label><div class="field-value">${escapeHtml(data.phone || '-')}</div></div>
+                    <div class="detail-field"><label>GST Number</label><div class="field-value">${data.gst || 'Not provided'}</div></div>
+                    <div class="detail-field"><label>Company PAN</label><div class="field-value">${data.pan || 'Not provided'}</div></div>
+                    <div class="detail-field"><label>Year Established</label><div class="field-value">${data.year || 'Not provided'}</div></div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-section-header">👤 Authorized Person</div>
+                <div class="detail-grid">
+                    <div class="detail-field"><label>Full Name</label><div class="field-value">${escapeHtml(data.auth || '-')}</div></div>
+                    <div class="detail-field"><label>Designation</label><div class="field-value">${data.designation || 'Not specified'}</div></div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-section-header">🔧 Business Services</div>
+                <div class="detail-grid">
+                    <div class="detail-field full-width"><label>Service Categories</label><div class="field-value">${escapeHtml(data.services || '-')}</div></div>
+                    <div class="detail-field"><label>Total Employees</label><div class="field-value">${data.employees || '0'}</div></div>
+                    <div class="detail-field"><label>License Number</label><div class="field-value">${data.license || 'Not provided'}</div></div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-section-header">📍 Location</div>
+                <div class="detail-grid">
+                    <div class="detail-field full-width"><label>Office Address</label><div class="field-value">${escapeHtml(data.address || '-')}</div></div>
+                    <div class="detail-field"><label>City</label><div class="field-value">${escapeHtml(data.city || '-')}</div></div>
+                    <div class="detail-field"><label>Service Radius</label><div class="field-value">${data.radius || '20'} km</div></div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-section-header">⏰ Working Hours</div>
+                <div class="detail-grid">
+                    <div class="detail-field"><label>Work Start</label><div class="field-value">${data.workStart || '09:00 AM'}</div></div>
+                    <div class="detail-field"><label>Work End</label><div class="field-value">${data.workEnd || '06:00 PM'}</div></div>
+                    <div class="detail-field"><label>Working Days</label><div class="field-value">${data.workingDays || 'Monday to Saturday'}</div></div>
+                    <div class="detail-field"><label>Available Staff</label><div class="field-value">${data.availableStaff || '0'}</div></div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-section-header">💰 Pricing</div>
+                <div class="detail-grid">
+                    <div class="detail-field"><label>Base Service Charge</label><div class="field-value">₹${data.baseCharge || '0'}</div></div>
+                    <div class="detail-field"><label>Bulk Discount</label><div class="field-value">${data.bulkDiscount || '0'}%</div></div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-section-header">🏦 Bank Details</div>
+                <div class="detail-grid">
+                    <div class="detail-field"><label>Account Holder</label><div class="field-value">${data.accountHolder || 'Not provided'}</div></div>
+                    <div class="detail-field"><label>Account Number</label><div class="field-value">${data.bankAccount || 'Not provided'}</div></div>
+                    <div class="detail-field"><label>IFSC Code</label><div class="field-value">${data.ifsc || 'Not provided'}</div></div>
+                    <div class="detail-field"><label>UPI ID</label><div class="field-value">${data.upi || 'Not provided'}</div></div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-section-header">📅 Timeline</div>
+                <div class="detail-grid">
+                    <div class="detail-field"><label>Registered On</label><div class="field-value">${data.created || '-'}</div></div>
+                    <div class="detail-field"><label>Approved On</label><div class="field-value">${data.approved || '-'}</div></div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('viewDetailsModal').classList.add('open');
+    }
+
+    // ==================== CRUD OPERATIONS ====================
+    function editPartner(partnerId) {
+        window.location.href = `/corporate-partners/edit/${partnerId}/`;
+    }
+
+    function deletePartner(partnerId) {
+        if (confirm('Are you sure you want to delete this corporate partner? This action cannot be undone.')) {
+            fetch(`/corporate-partners/delete/${partnerId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCsrfToken(),
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        alert('Corporate partner deleted successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    alert('Network error. Please try again.');
+                });
+        }
+    }
+
+    // ==================== UTILITY FUNCTIONS ====================
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('open');
+    }
+
+    function getCsrfToken() {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, 10) === 'csrftoken=') {
+                    cookieValue = decodeURIComponent(cookie.substring(10));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function getInitials(name) {
+        if (!name) return '?';
+        return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    function getStatusDisplay(status) {
+        switch (status) {
+            case 'pending': return '⏳ Pending';
+            case 'reviewed': return '📋 Reviewed';
+            case 'approved': return '✅ Approved';
+            case 'rejected': return '❌ Rejected';
+            default: return status;
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function (event) {
+        const modals = ['viewDetailsModal'];
+        modals.forEach(id => {
+            const modal = document.getElementById(id);
+            if (event.target === modal) closeModal(id);
+        });
+    }
+</script>
 
 {% endblock %}

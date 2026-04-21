@@ -12,6 +12,12 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 import os
+import sys
+
+
+BOOKING_APP_PATH = r'F:\Software\VS Code program\My_C_Project\sahayak_booking_E'
+if BOOKING_APP_PATH not in sys.path:
+    sys.path.insert(0, BOOKING_APP_PATH)
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -43,6 +49,7 @@ INSTALLED_APPS = [
     'dashboard',
     'rest_framework',
     'corsheaders',
+    #'bookings'
 ]
 AUTH_USER_MODEL = 'accounts.CustomUser'
 
@@ -83,13 +90,13 @@ WSGI_APPLICATION = 'service_management.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'service_management',
-        'USER': 'root',
-        'PASSWORD': 'Aswini@123',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
+        'NAME': 'sahayak_db',        # The name of the database you just created
+        'USER': 'root',              # Your MySQL username (commonly 'root')
+        'PASSWORD': 'Aswini@123', # Your MySQL password
+        'HOST': 'localhost',         # 'localhost' if MySQL is running on your machine
+        'PORT': '3306',              # Default MySQL port
     }
-    }
+}
 
 
 
@@ -149,3 +156,7 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.AllowAny',
     ]
 }
+
+# Media files configuration
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

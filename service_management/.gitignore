@@ -1,0 +1,45 @@
+# Virtual Environment
+venv/
+venv_service/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Django
+*.log
+*.pot
+*.pyc
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Secrets
+.env
+.env.local
+*.key
+*.pem
+
+# Backup files
+*.zip
+*.rar
+*.7z
+management_backup.json
+
+# OS
+Thumbs.db
+desktop.ini
